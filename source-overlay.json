@@ -1,0 +1,20 @@
+{
+  "repositories": {
+    ".": "aa8057651dc34373e52d0a0cefd7904a11b3e130",
+    "brave": "80c75da68097f674d782368eae87463b89d1720e",
+    "third_party/catapult": "4a6f0659c26fc478756e83f0d007b91ca5f6d36f",
+    "third_party/devtools-frontend/src": "047c90eca37c7170d826d72245d5df9281989cf3",
+    "third_party/ffmpeg": "42a2a7a2b2ceb0b1554af1e99a8cdaae189404bb",
+    "third_party/search_engines_data/resources": "5dc9f1afd38a8ac2b26b1972eb4fc1bbd5754e8c",
+    "v8": "b601a2347f005e8bfadd32f285df97ffba5cf1bd"
+  },
+  "platformRepositories": {
+    "mac": {
+      "brave/vendor/sparkle": "6e8b614d26f96cf5a146ba005d3429172500a1d7"
+    },
+    "windows": {
+      "brave/vendor/omaha": "846b535b45365499c9097059502aaae2ed69fc85"
+    }
+  },
+  "deletions": []
+}

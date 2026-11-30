@@ -1,61 +1,45 @@
-# Build Luxxle 158.1.100.64 for macOS on Apple silicon
+# Build Luxxle for macOS on Apple silicon
 
-Use an Apple silicon Mac, a native arm64 terminal, Xcode 27.2, Git, Python 3.11 or later, Node.js 26.13.1 and pnpm 11.28.11. The build uses Apple’s macOS SDK, Brave Core 1.100.59, and Chromium 158.0.8127.92. Select your Xcode installation by setting `DEVELOPER_DIR` to its `Contents/Developer` directory.
+The public developer build uses the shared Luxxle source and its Mac-specific overlay, including redistributable artwork. It produces a local arm64 application with Developer ID signing, notarization, and the production application updater disabled. [Source revisions](../source-overlay.json)
 
-## Get the release source
+## Prepare the Mac
 
-Request the **macOS arm64** source package for **158.1.100.64**. It contains `mac-native-source.zip`, `mac-source-delta.zip`, the shared desktop source, the source offer, and the release’s `BUILDING.txt`. Keep these archives together. The native package includes the Mac build scripts, public update key, configuration and exact platform changes. [Mac source offer](../source-offers/macos-arm64.txt)
-
-## Prepare the checkout
-
-Run these commands in one terminal session. Set `package` to the absolute path of the source ZIP you received. Choose a new work directory on a volume with room for a full Chromium checkout and build.
+Use an Apple silicon Mac, a native arm64 terminal, the full Xcode 27.2 installation with its macOS SDK, Git, Python 3.11 or newer, Node.js 26.13.1 (or a later 26.x release), and pnpm 11.28.11. Set `DEVELOPER_DIR` to your selected Xcode application's `Contents/Developer` directory if needed. Allow hundreds of GB of space for the Chromium checkout and build. [Upstream build prerequisites](https://github.com/brave/brave-core/tree/v1.100.59#install-prerequisites)
 
 ```bash
-set -eu
-package="/absolute/path/to/LuxxleSource-mac-arm64-158.1.100.64.zip"
-work="$HOME/Developer/luxxle-158.1.100.64"
-test -f "$package"
-test "$(uname -m)" = arm64
+uname -m
 xcrun --sdk macosx --show-sdk-path
-mkdir -p "$(dirname "$work")"
-mkdir "$work"
-cd "$work"
-mkdir inputs native src
-unzip -q "$package" -d inputs
-unzip -q inputs/mac-native-source.zip -d native
-cp native/mac-build/.gclient .gclient
-git clone --branch v1.100.59 --depth=1 https://github.com/brave/brave-core.git src/brave
-test "$(git -C src/brave rev-parse HEAD)" = 80c75da68097f674d782368eae87463b89d1720e
-cd src/brave
-cat > .env <<'EOF'
-is_brave_origin_branded=true
-projects_chrome_custom_vars_checkout_clangd=false
-projects_chrome_custom_vars_checkout_clang_coverage_tools=false
-projects_chrome_custom_vars_checkout_pgo_profiles=false
-EOF
-pnpm install --frozen-lockfile
-pnpm run init --no-history --target_os mac --target_arch arm64
 ```
 
-## Restore the Mac source and build
+The architecture should read `arm64` and the SDK command should print a path inside Xcode.
 
-The shared delta applies to the pinned checkout after Brave’s patches. The native overlay adds the Mac files used to produce this version. The restore script validates the repository revisions and file hashes.
+## Clone and build
+
+Choose new directories for the public clone and build workspace. The first command sequence fetches the pinned public Brave source, initializes Chromium and dependencies, and runs the toolchain hooks.
 
 ```bash
-cd "$work/src"
-python3 brave/build/util/version.py update chrome/VERSION --brave-version 1.100.64
-python3 "$work/native/mac/restore_source.py" --source "$work/src" \
-  --archive "$work/inputs/mac-source-delta.zip"
-cp -R "$work/native/native/src/." "$work/src/"
-bash "$work/native/mac/build.sh" "$work/src"
+mkdir -p "$HOME/Developer"
+cd "$HOME/Developer"
+git clone https://github.com/luxxle/luxxle-browser.git
+cd luxxle-browser
+python3 build.py init --work-dir "$HOME/Developer/luxxle-work"
+python3 build.py build --work-dir "$HOME/Developer/luxxle-work"
 ```
 
-The script sets the Origin branding, generates the native version metadata, builds the app with signing skipped, and verifies its bundle ID and architecture. The public update key is included with the build inputs.
+The build applies the shared and Mac-specific source, generates the app icons with Xcode tools, and compiles using up to four local workers. It verifies the app's version and arm64 architecture. The first native build can take hours.
+
+## Run and develop
+
+Launch using a separate developer profile.
 
 ```bash
-app="$work/src/out/LuxxleMac-arm64/Luxxle.app"
-/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist"
-open -n "$app" --args "--user-data-dir=$work/test-profile" --no-first-run
+work="$HOME/Developer/luxxle-work"
+open -n "$work/src/out/LuxxleDeveloper/Luxxle.app" --args \
+  "--user-data-dir=$work/developer-profile" --no-first-run --enable-features=BraveOrigin
 ```
 
-The expected version is `158.1.100.64`. Luxxle’s distributed DMG also goes through Developer ID signing and notarization. The commands above build a local app. They were checked against the release materials and have yet to be rerun end to end from a fresh source package.
+Make edits in the public clone under `src/` or `platform/mac/src/`. Stage newly created overlay files with `git add`, then rerun the build command. The workspace is generated, and each build refreshes its managed files from the public clone.
+
+For a configure-only check, run `python3 build.py configure --work-dir "$HOME/Developer/luxxle-work"`. When switching to a release with different pinned upstream revisions, initialize a new workspace. The historical release tag preserves the original build guide for the distributed 158.1.100.64 app. [Historical release guide](https://github.com/luxxle/luxxle-browser/blob/v158.1.100.64/docs/macos.md)
+
+To reuse an independently initialized, disposable Brave checkout at the exact upstream revisions, run `python3 build.py init --prepared --work-dir "$HOME/Developer/luxxle-work"`. This verifies the revisions, patches and installed tools before managing its source files. Keep custom signing or service configuration in a separate checkout.

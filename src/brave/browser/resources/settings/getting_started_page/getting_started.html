@@ -1,0 +1,52 @@
+<style include="settings-shared md-select">
+</style>
+
+<template is="dom-if" if="[[accountState_.loggedIn]]">
+  <settings-section page-title="[[getBraveAccountDetailsTitle_()]]">
+    <brave-account-row></brave-account-row>
+  </settings-section>
+</template>
+
+<settings-section
+  id="getStarted"
+  page-title="$i18n{braveGetStartedTitle}">
+  <div class="settings-box" id="luxxle-membership">
+    <div class="flex no-min-width">
+      <div>$i18n{luxxleRegisteredTo}</div>
+      <div class="secondary" style="overflow-wrap:anywhere">[[registeredTo_]]</div>
+      <div class="secondary">[[membershipStatus_]]</div>
+    </div>
+    <cr-button hidden$="[[isMember_]]" on-click="signInToLuxxle_">
+      $i18n{luxxleMembershipSignIn}
+    </cr-button>
+    <cr-icon-button iron-icon="cr:sync" title="$i18n{luxxleMembershipCheck}"
+        aria-label="$i18n{luxxleMembershipCheck}" on-click="checkInvitation_">
+    </cr-icon-button>
+  </div>
+  <template is="dom-if" if="[[accountState_.loggedOut]]">
+    <brave-account-row></brave-account-row>
+  </template>
+  <div class="settings-box">
+    <label for="webSigninChoice" class="flex">$i18n{luxxleWebSigninWhen}</label>
+    <select class="md-select" id="webSigninChoice" value="[[webSigninChoice_]]"
+        on-change="onWebSigninChoiceChanged_">
+      <option value="ask">$i18n{luxxleWebSigninAsk}</option>
+      <option value="always">$i18n{luxxleWebSigninAlways}</option>
+      <option value="never">$i18n{luxxleWebSigninNever}</option>
+    </select>
+  </div>
+  <settings-people-page
+    page-visibility="[[pageVisibility]]">
+  </settings-people-page>
+  <div route-path="default">
+    <settings-default-browser-page></settings-default-browser-page>
+    <if expr="enable_pin_shortcut">
+      <settings-pin-shortcut-page></settings-pin-shortcut-page>
+    </if>
+    <div class="settings-box">$i18n{onStartup}</div>
+    <div class="settings-box continuation">
+      <settings-on-startup-page class="flex no-min-width">
+      </settings-on-startup-page>
+    </div>
+  </div>
+</settings-section>

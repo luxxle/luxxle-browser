@@ -1,3 +1,5 @@
-/src/** -text
-/source-offers/** -text
 *.md text eol=lf
+*.py text eol=lf
+/src/** -text
+/platform/** -text
+/source-offers/** -text

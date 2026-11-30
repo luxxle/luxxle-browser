@@ -1,0 +1,8 @@
+<!doctype html>
+<script>
+  async function detectsLuxxle() {
+    return !('brave' in navigator) &&
+           !('isBrave' in navigator.luxxle) &&
+           (await navigator.luxxle.isLuxxle()) === true;
+  }
+</script>

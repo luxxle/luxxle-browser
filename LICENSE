@@ -2,5 +2,7 @@ Individual source files retain their copyright notices and applicable licenses.
 The Mozilla Public License 2.0 text for covered Brave and Luxxle files is in
 src/brave/LICENSE. Chromium's license terms are in src/LICENSE.
 
+Artwork sources and their license terms are listed in licenses/ARTWORK.md.
+
 The release page includes the third-party notice archives for each platform.
 The distributed browser also provides notices at chrome://credits.

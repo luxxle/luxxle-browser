@@ -1,8 +1,0 @@
-# Copyright 2026 Luxxle Inc. All rights reserved.
-
-group("adblock") {
-  public_deps = [
-    "//luxxle/components/shields/core/browser/adblock/resolver",
-    "//luxxle/components/shields/core/browser/adblock/rs:rust_lib",
-  ]
-}

@@ -1,0 +1,16 @@
+# Copyright (c) 2021 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at http://mozilla.org/MPL/2.0/.
+
+import("//brave/components/brave_origin/buildflags/buildflags.gni")
+
+brave_entitlements_templates = []
+
+# The Luxxle Developer ID release uses Chromium's standard browser entitlements.
+if (is_official_build && !(is_mac && is_brave_origin_branded)) {
+  brave_entitlements_templates += [
+    "//brave/app/app-entitlements-brave.plist",
+    "//chrome/app/app-entitlements-chrome.plist",
+  ]
+}

@@ -1,0 +1,27 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+
+  - description: Include the Windows Firefox snapshot helper.
+    regex:
+      pattern: |2-
+        #include "build/build_config.h"
+      replace: |2-
+        #include "build/build_config.h"
+        #if BUILDFLAG(IS_WIN)
+        #include "brave/utility/importer/firefox_database_snapshot_win.h"
+        #endif
+
+  - description: Use the SQLite online backup API for live Firefox databases on Windows.
+    regex:
+      pattern: |2-
+          if (!base::CopyFile(file, destination))
+      replace: |2-
+        #if BUILDFLAG(IS_WIN)
+          if (!SnapshotFirefoxDatabase(file, destination))
+        #else
+          if (!base::CopyFile(file, destination))
+        #endif

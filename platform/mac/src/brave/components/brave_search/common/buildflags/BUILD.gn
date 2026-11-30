@@ -1,0 +1,22 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/build/config.gni")
+import("//build/buildflag_header.gni")
+
+declare_args() {
+  service_key_search = ""
+}
+
+# Luxxle Search uses Luxxle's backend, not a Brave Search service entitlement.
+if (is_official_build &&
+    !((is_win || is_mac) && is_brave_origin_branded && brave_product_name == "luxxle")) {
+  assert(service_key_search != "")
+}
+
+buildflag_header("buildflags") {
+  header = "buildflags.h"
+  flags = [ "SERVICE_KEY_SEARCH=\"$service_key_search\"" ]
+}

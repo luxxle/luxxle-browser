@@ -24,7 +24,6 @@
       <include name="IDR_LUXXLE_NEW_TAB_HOME_NAV_JS" file="js/search-navigation.js" resource_path="js/search-navigation.js" type="BINDATA" />
       <include name="IDR_LUXXLE_NEW_TAB_HOME_DAILY_JS" file="js/daily-homepage.js" resource_path="js/daily-homepage.js" type="BINDATA" />
       <include name="IDR_LUXXLE_NEW_TAB_HOME_USER_PNG" file="assets/images/defaultuser.png" resource_path="assets/images/defaultuser.png" type="BINDATA" />
-      <include name="IDR_LUXXLE_NEW_TAB_HOME_AUDIO" file="assets/sounds/luxxle.mp3" resource_path="assets/sounds/luxxle.mp3" type="BINDATA" />
       <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_CYRILLIC_EXT" file="assets/fonts/roboto-cyrillic-ext.woff2" resource_path="assets/fonts/roboto-cyrillic-ext.woff2" type="BINDATA" />
       <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_CYRILLIC" file="assets/fonts/roboto-cyrillic.woff2" resource_path="assets/fonts/roboto-cyrillic.woff2" type="BINDATA" />
       <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_GREEK_EXT" file="assets/fonts/roboto-greek-ext.woff2" resource_path="assets/fonts/roboto-greek-ext.woff2" type="BINDATA" />

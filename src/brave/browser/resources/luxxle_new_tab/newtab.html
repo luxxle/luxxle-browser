@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html class="dailyHomepage" data-background-device="desktop">
+    <head>
+    <title id="newTabTitle"></title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="assets/fonts/roboto.css">
+    <meta name='description' content="Search the internet for webpages, images, news, videos, and more.">
+    <meta name="keywords" content="luxxle, search, privacy, data protection, neural search, search engine, browser extension">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <script src="chrome://resources/js/load_time_data_deprecated.js"></script>
+    <script src="/strings.js"></script>
+    <link rel="stylesheet" href="assets/css/home-base.css">
+    <style>
+
+        * {
+            font-family: Roboto, Arial, Helvetica, sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            font-size: 100%;
+            vertical-align: baseline;
+            background: 0 0;
+        }
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: auto;
+            background: var(--lux-white);
+            font-weight: 400;
+            line-height: 1.618;
+        }
+        body {
+            max-height: 100vh !important;
+            max-height: -webkit-fill-available !important;
+            overflow-y: hidden !important;
+            color: var(--lux-black);
+            max-width: 100vw;
+            overflow-x: hidden !important;
+        }
+        :root {
+            --lux-white: #ffffff;
+            --lux-off-white: #f8f8fa;
+            --lux-system-light-grey: #ebebeb;
+            --lux-system-grey: #cccccc;
+            --lux-lighter-grey: #545454;
+            --lux-light-grey: #666666;
+            --lux-light-middle-grey: #a9a9a9;
+            --lux-light-middle-grey-accent: #cbcbcb;
+            --lux-middle-grey: #6b6c71;
+            --lux-dark-light-grey: #5f5f5f;
+            --lux-dark-grey: #3f3f3f;
+            --lux-lightest-black: #323232;
+            --lux-light-black: #1e1e1e;
+            --lux-black: #252525;
+            --lux-dark-black: #212121;
+            --lux-true-black: #000000;
+            --lux-blue: #0000AD;
+        }
+        ::selection {
+            background-color: var(--lux-blue) !important; 
+            color: var(--lux-white) !important;
+        }
+        a {
+            color: var(--lux-true-black);
+            text-decoration: none;
+        }
+        .wrapperIndex {
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            background-color: var(--lux-white);
+            margin: 0 auto;
+            justify-content: center;
+            background: var(--lux-white);
+            scroll-behavior: smooth;
+        }
+        .mainSectionWrapper {
+            min-height: 500px;
+            height: calc(100vh - 46.978px);
+            z-index: 1111;
+        }
+        .indexHeader {
+            height: 46.978px;
+            background-color: transparent;
+            position: absolute;
+            width: 100%;
+            right: 0;
+            top: 0;
+            font-size: 14.107px;
+            z-index: 1111;
+        }
+        .indexHeaderWords {
+            width: 100%;
+            display: inline-block;
+        }
+        .mainSectionAlt {
+            min-height: 182.61px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: absolute;
+            margin: 0 auto;
+            width: 100%;
+            top: calc(50% - 140px - 47px - 47px);
+            left: 0;
+            right: 0;
+            transform: translate3d(0px, 25px, 0px);
+            z-index: 1111;
+        }
+        .mainSection {
+            min-height: 182.61px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: absolute;
+            margin: 0 auto;
+            width: 100%;
+            top: calc(50% - 140px - 47px - 47px);
+            left: 0;
+            right: 0;
+            z-index: 1111;
+        }
+        .logoContainer {
+            max-width: 47px;
+            max-height: 29px;
+            min-height: 29px;
+            width: 22.42%;
+            text-align: center;
+            margin-top: 6.854px;
+            user-select: none;
+        }
+        .logoContainer img {
+            max-width: 100%;
+            height: auto;
+        }
+        .titleContainer {
+            max-width: 253px;
+            max-height: 71px;
+            min-height: 71px;
+            width: 61.8%;
+            text-align: center;
+            user-select: none;
+        }
+        .titleContainer img {
+            width: 100%;
+        }
+        .searchQueryTooLongPopup {
+            display: none;
+        }
+        .searchBarWrapper {
+            flex: 1;
+            max-width: 662px;
+            width: 95%;
+            margin-top: 29.034px;
+        }
+        .autocompleteActive {
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            border: 1px solid transparent !important;
+            box-shadow: 0 4px 6px rgba(33, 33, 33, .28) !important;
+        }
+        .searchBarIndex {
+            height: auto;
+            border-radius: 24px;
+            background-color: var(--lux-white);
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            box-shadow: none;
+            border: 1px solid var(--lux-light-middle-grey-accent);
+            margin-top: 0;
+            position: relative;
+        }
+        .searchBarIndex:hover {
+            height: auto;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 6px rgba(33, 33, 33, .28);
+        }
+        .searchBarIndex:focus {
+            outline: 0 !important;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 6px rgba(33, 33, 33, .28);
+        }
+        .searchBarIndex:focus-within {
+            border: 1px solid transparent;
+            box-shadow: 0 4px 6px rgba(33, 33, 33, .28);
+        }
+        .searchBoxInitial {
+            box-shadow: none;
+            border: 1px solid var(--lux-light-middle-grey-accent);
+        }
+        .searchBoxInitial:focus-within:has(#searchBox:placeholder-shown) {
+            box-shadow: none;
+            border: 1px solid var(--lux-light-middle-grey-accent);
+        }
+        .floor {
+            display: block;
+            position: relative;
+            max-width: 100%;
+            height: 46.978px;
+            background: var(--lux-black);
+            background-image: none !important;
+            max-width: 100%;
+            z-index: 11;
+        }
+        .searchIconWrapper {
+            justify-content: center;
+            vertical-align: middle;
+            align-items: center;
+            display: none;
+        }
+
+        .searchBarWrapper.notEmpty {
+            margin-left: -32px;
+            width: calc(662px + 32px);
+            max-width: 95%;
+        }
+
+        .notEmpty .searchIconWrapper {
+            display: flex;
+        }
+
+        .notEmpty .autocompleteContainer {
+            width: calc(662px + 32px);
+            max-width: 95%;
+        }
+
+        .searchIcon {
+            position: relative;
+            min-height: 18px;
+            min-width: 18px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            padding-left: 14.107px;
+            color: var(--lux-lightest-black);
+        }
+
+        .luxxleLogo {
+            content: url(assets/images/LuxxleLogoSvgOptimized252525.svg);
+        }
+
+        .luxxleLogo {
+            display: none;
+            min-height: 16px;
+            height: 16px;
+            width: auto;
+            min-width: unset;
+            padding-left: 12.3px;
+        }
+
+        .searchButtonIndex {
+            border: none;
+            background-color: transparent;
+            height: auto;
+            border-radius: 2.618px;
+            margin-top: 0;
+            width: auto;
+            margin-right: 17.944px;
+            justify-content: center;
+            outline: 0 !important;
+            cursor: pointer;
+            color: var(--lux-black);
+            position: relative;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+        .searchButtonIndex img {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle !important;
+            -webkit-filter: grayscale(100%);
+            filter: grayscale(100%);
+        }
+        .searchButtonIndexIcon {
+            margin-right: 0;
+            vertical-align: middle !important;
+            padding: 6.854px;
+            overflow: visible;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .searchButtonIndexIcon svg {
+            height: 18px;
+            width: 18px;
+            position: relative;
+        }
+        .searchButtonIndexIcon:hover {
+            background: var(--lux-system-light-grey);
+            transition: background-color 0.3s ease-in-out;
+        }
+        .searchBoxIndex {
+            flex: 1;
+            border: none;
+            padding: 11.09px;
+            font-size: 16px;
+            color: var(--lux-true-black);
+            outline: 0 !important;
+            box-shadow: none !important;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+            background-color: unset !important;
+            -webkit-tap-highlight-color: transparent !important;
+            display: flex;
+            padding-left: 13.107px;
+            line-height: 1.618;
+            min-height: 25.82px;
+            resize: none;
+            width: 100%;
+        }
+        .deleteSearchBarContentsButton {
+            border: none;
+            background-color: transparent;
+            height: auto;
+            border-radius: 2.618px;
+            margin-top: 0;
+            justify-content: center;
+            outline: 0 !important;
+            cursor: pointer;
+            color: var(--lux-black);
+            display: none;
+            padding-right: 0;
+            width: auto;
+            margin-left: 11.09px;
+            margin-right: 11.09px;
+            position: relative;
+            align-items: center;
+        }
+        .deleteSearchBarContentsButton:has(+ .aiGenerationButton),  .deleteSearchBarContentsButton:has(+ .visualSearchButton), .deleteSearchBarContentsButton:has(+ .searchButton), .deleteSearchBarContentsButton:has(+ .searchButtonIndex){
+            margin-right: 0;
+        }
+        .deleteSearchBarContentsButton.show {
+            display: flex;
+        }
+        .deleteSearchBarContentsButton img {
+            width: 11px;
+            height: 11px;
+            vertical-align: middle !important;
+            -webkit-filter: grayscale(100%);
+            filter: grayscale(100%);
+        }
+        .deleteSearchBarContentsButtonIcon {
+            margin-right: 0;
+            vertical-align: middle !important;
+            padding: 5.854px;
+            margin-top: 0;
+            overflow: visible;
+            padding-top: 6.854px;
+            padding-bottom: 4.854px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .deleteSearchBarContentsButtonIcon svg {
+            height: 20px;
+            width: 20px;
+            position: relative;
+        }
+        .deleteSearchBarContentsButtonIcon:hover {
+            background: var(--lux-system-light-grey);
+            transition: 0.3s ease-in-out;
+        }
+        .autocompleteContainer {
+            z-index: 1111;
+            -moz-box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            background-color: var(--lux-white);
+            overflow-x: hidden;
+            position: static;
+            flex: 1;
+            max-width: 662px;
+            width: 95%;
+            border-radius: 0;
+            box-shadow: 0 4px 6px rgba(33, 33, 33, .28);
+            border-top: 1px solid var(--lux-system-grey);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            display: block;
+            position: absolute;
+            padding-bottom: 6.854px;
+            margin-top: -1px;
+        }
+        .autocompleteContainer:empty {
+            display: none !important;
+        }
+        .autocompleteContainer:has(.autocompleteLinkAnswerWithAi) {
+            padding-bottom: calc(11.09px - 6.854px);
+        }
+        .autocompleteContainer span {
+            display: none;
+        }
+        .autocompleteContainer a {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            max-height: none;
+            padding-left: 14.107px;
+            padding-right: 14.107px;
+            padding-top: 4.236px;
+            padding-bottom: 4.236px;
+            font-size: 16px;
+        }
+        .autocompleteLinkAnswerWithAi {
+            background: var(--lux-off-white);
+            margin-left: calc(14.107px - 11.09px) !important;
+            margin-right: calc(14.107px - 11.09px) !important;
+            border-radius: 24px;
+            padding-left: calc(11.09px - 6.854px) !important;
+            padding-right: 11.09px !important;
+        }
+        .autocompleteLinkAnswerWithAi .autocompleteIcon {
+            padding: 7px;
+            margin-right: calc(14.107px - 6.854px) !important;
+            background: var(--lux-system-light-grey);
+            border-radius: 24px;
+        }
+        .autocompleteContainer a.selected {
+            background: var(--lux-system-light-grey);
+        }
+        .autocompleteContainer a:focus {
+            outline: 0;
+        }
+        .autocompleteLink {
+            color: var(--lux-lightest-black);
+            display: flex;
+            max-width: 100%;
+            padding: 4.236px;
+            padding-left: 17.944px;
+        }
+        .autocompleteLink:hover {
+            color: var(--lux-lightest-black) !important;
+            cursor: pointer;
+            text-decoration: none;
+            background: var(--lux-system-light-grey);
+        }
+        .autocompleteLink a:hover {
+            color: var(--lux-lightest-black) !important;
+            text-decoration: none;
+        }
+        .autocompleteLinkHidden {
+            display: none !important;
+        }
+        .autocompleteEntity {
+            display: flex;
+            flex: auto;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .autocompleteName {
+            line-height: 18px;
+            display: flex;
+            font-size: 16px;
+            color: var(--lux-black);
+            flex: auto;
+            align-items: center;
+            word-break: break-word;
+            padding-right: 8px;
+        }
+        .autocompleteDescription {
+            line-height: 12px;
+            font-size: 13px;
+            color: var(--lux-dark-light-grey);
+            margin-top: 2px;
+            padding-right: 8px;
+        }
+        .autocompleteImage {
+            background: center/contain no-repeat;
+            border-radius: 4px;
+            min-height: 32px;
+            min-width: 32px;
+            margin: 2px 6.854px 2px -6.854px;
+            display: flex;
+            align-items: center;
+            object-fit: fill;
+            height: 32px;
+            width: 32px;
+            background-size: cover;
+            background-color: var(--lux-white);
+        }
+        .autocompleteIcon {
+            min-height: 18px;
+            min-width: 18px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            padding-right: 14.107px;
+        }
+        .aboutInformation {
+            /*display: none !important;*/
+            max-width: 842.91px;
+            width: 95%;
+            font-size: 17.944px;
+            color: var(--lux-black);
+            text-align: center;
+            display: inline-block;
+            position: relative;
+            margin-top: 29.034px;
+        }
+        .aboutSnippet {
+            margin-bottom: 11.09px;
+            display: none;
+        }
+        #firstword {
+            color: var(--lux-true-black);
+            font-size: 16px;
+        }
+        #secondword {
+            color: var(--lux-dark-grey);
+            font-size: 14.107px;
+        }
+        .aboutInformation a {
+            color: var(--lux-dark-grey);
+        }
+        .indexMessages {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--lux-dark-grey);
+        }
+        .indexMessageItem {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 20px;
+            margin-bottom: 11.09px;
+            line-height: 20px;
+        }
+        .indexMessageItem svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 6.854px;
+            position: relative;
+            top: -1px;
+            line-height: 20px;
+        }
+        .visualSearchFormModal {
+            display: none;
+        }
+        .visualSearchButton {
+            display: flex;
+            color: var(--lux-black);
+            width: auto;
+            border: none;
+            background-color: transparent;
+            height: auto;
+            border-radius: 2.618px;
+            justify-content: center;
+            outline: 0 !important;
+            cursor: pointer;
+            margin-left: 0px !important;
+            overflow: visible;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+        .visualSearchButtonIcon {
+            overflow: visible;
+            padding: 6.854px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .visualSearchButtonIcon svg {
+            width: 18px;
+            vertical-align: middle !important;
+        }
+        .visualSearchButtonIcon:hover {
+            background: var(--lux-system-light-grey);
+            transition: 0.3s ease-in-out;
+        }
+        .aiGenerationButton {
+            display: flex;
+            color: var(--lux-black);
+            width: auto;
+            border: none;
+            background-color: transparent;
+            height: auto;
+            border-radius: 2.618px;
+            justify-content: center;
+            outline: 0 !important;
+            cursor: pointer;
+            margin-left: 0px !important;
+            overflow: visible;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+        .aiGenerationButtonIcon {
+            overflow: visible;
+            padding: 5.854px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .aiGenerationButtonIcon svg {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle !important;
+        }
+        .aiGenerationButtonIcon:hover {
+            background: var(--lux-system-light-grey);
+            transition: 0.3s ease-in-out;
+        }
+        .hideFullscreenAutocompleteButton {
+            display: none;
+            color: var(--lux-black);
+            width: auto;
+            border: none;
+            background-color: transparent;
+            height: auto;
+            border-radius: 2.618px;
+            margin-top: 0;
+            justify-content: center;
+            outline: 0 !important;
+            cursor: pointer;
+            margin-left: 11.09px !important;
+            align-items: center;
+            padding-right: 0;
+        }
+        .hideFullscreenAutocompleteButtonIcon svg {
+            width: 16px;
+            vertical-align: middle !important;
+            padding: 4.236px;
+        }
+        .searchBarFullscreenAutocomplete .hideFullscreenAutocompleteButton {
+            display: flex;
+        }
+        .searchBarFullscreenAutocomplete .searchIconWrapper {
+            display: none !important;
+        }
+        .fullscreenAutocompleteSearchForm {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;f
+            left: 0;
+            border-radius: 0;
+            overflow: auto;
+            padding: 0;
+        }
+        .searchBarFullscreenAutocomplete {
+            margin-top: 0;
+            margin-left: 0;
+            margin-right: 0;
+            height: auto;
+            display: flex;
+            position: unset;
+            border-radius: 0;
+            border: none !important;
+            border-bottom: 1px solid var(--lux-system-light-grey) !important;
+        }
+        .autocompleteContainerFullscreenAutocomplete {
+            width: 100% !important;
+            left: 0;
+            border: medium none !important;
+            box-shadow: none !important;
+            padding-bottom: 0 !important;
+            border-radius: 0 !important;
+            margin-top: 0 !important;
+            top: unset;
+            position: relative;
+            text-align: left;
+            z-index: 0;
+            overflow-x: hidden;
+            cursor: default;
+            display: block;
+            min-height: 100vh;
+        }
+        .searchBarFullscreenAutocomplete #searchBox {
+            font-size: 16px;
+            padding-left: 11.09px;
+            min-height: 28.82px;
+            line-height: 28.82px;
+        }
+        .autocompleteContainerFullscreenAutocomplete a {
+            font-size: 16px !important;
+        }
+        .autocompleteContainerFullscreenAutocomplete .autocompleteLink {
+            max-width: unset;
+        }
+        .autocompleteContainerFullscreenAutocomplete:empty {
+            display: block !important;
+        }
+        .searchBarFullscreenAutocomplete .deleteSearchBarContentsButton {
+            margin-right: 11.09px;
+        }
+        .searchBarFullscreenAutocomplete .searchButton {
+            display: none;
+        }
+        .searchBarFullscreenAutocomplete .searchButtonIndex {
+            display: none;
+        }
+        .searchBarFullscreenAutocomplete .visualSearchButton {
+            display: none !important;
+        }
+        .searchBarFullscreenAutocomplete .aiGenerationButton {
+            margin-right: 11.09px;
+        }
+        .searchButtonFullscreenAutocompleteHidden {
+            display: none;
+        }
+        .fullscreenAutocompleteSearchForm {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1111;
+        }
+        @keyframes fadeIn {
+            0% { 
+                opacity: 0; 
+            }
+            100% { 
+                opacity: 1;
+            }
+        }
+        .space {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            backface-visibility: visible;
+            pointer-events: none;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center center;
+            min-height: 700px;
+        }
+        .spaceFadeIn {
+            animation: fadeIn;
+            animation-duration: 3s;
+            transition: opacity 1s;
+        }
+        .spaceFaded {
+            transition: 0s;
+            animation-duration: 0s;
+        }
+        .mainSectionFadeIn {
+            animation: fadeIn;
+            animation-duration: 0.5s;
+            transition: 0.5s;
+            transform: translate3d(0px, 0px, 0px);
+        }
+        .blurredBackground {
+            filter: blur(8px);
+            transition: filter 1s;
+        }
+        @keyframes shimmer {
+            100% {
+                -webkit-mask-position:left;
+                mask-position: left;
+            }
+        }
+        .shimmer {
+            -webkit-mask: linear-gradient(-60deg,#f00 30%,#0005,#000 70%) right/300% 100%;
+            background-repeat: no-repeat;
+            -webkit-animation: shimmer 2.5s ease-out infinite; /* Chrome, Safari, Opera */
+            animation: shimmer 2.5s ease-out infinite;
+            animation-delay: 3s;
+        }
+        .wrapperIndex {
+            background: var(--lux-white);
+        }
+        .searchButtonIndex:before,
+        .visualSearchButton:before,
+        .deleteSearchBarContentsButton:before,
+        .aiGenerationButton:before {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            height: 10px;
+            width: 10px;
+            background-color: var(--lux-light-grey);
+            transform: translate3d(-50%, 50%, 0) rotate(45deg);
+            top: calc(100% + 4px);
+            content: "";
+            position: absolute;
+            z-index: 11111;
+            pointer-events: none;
+            left: 50%;
+            display: none !important;
+        }
+        .searchButtonIndex:after,
+        .visualSearchButton:after,
+        .deleteSearchBarContentsButton:after,
+        .aiGenerationButton:after {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            font-size: 12px;
+            line-height: 150%;
+            white-space: nowrap;
+            top: calc(100% + 14px);
+            content: attr(aria-label) "";
+            color: var(--lux-white);
+            border-radius: 8px;
+            position: absolute;
+            padding: 11.09px 14.107px;
+            background-color: var(--lux-light-grey);
+            z-index: 11111;
+            pointer-events: none;
+            transform: translate3d(-50%, 0, 0);
+            left: 50%;
+        }
+        .searchButtonIndex:hover:before,
+        .visualSearchButton:hover:before,
+        .deleteSearchBarContentsButton:hover:before,
+        .aiGenerationButton:hover:before {
+            opacity: 1;
+        }
+        .searchButtonIndex:hover:after,
+        .visualSearchButton:hover:after,
+        .deleteSearchBarContentsButton:hover:after,
+        .aiGenerationButton:hover:after {
+            opacity: 1;
+        }
+        .indexHeaderNeo {
+            display: flex;
+            align-items: center;
+            padding: 6px;
+            height: 46.978px;
+            width: calc(100% - 12px);
+            position: fixed;
+            z-index: 1112;
+            font-size: 14.107px;
+        }
+
+        a.indexHeaderNeoLink {
+            display: inline-block;
+            padding: 5px;
+            margin: 0 5px;
+            color: var(--lux-dark-grey);
+        }
+
+        a.indexHeaderNeoLink:first-of-type {
+            margin-left: 15px;
+        }
+
+        .indexHeaderNeoRight {
+            display: inline-block;
+            flex-grow: 1;
+        }
+
+        .ihnl.inhnll {
+            min-width: initial;
+            min-width: auto;
+        }
+
+        .ihnbc {
+            height: 48px;
+            vertical-align: middle;
+            white-space: nowrap;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-user-select: none;
+        }
+
+        .inhnt {
+            color: white;
+        }
+        .ihnl {
+            color: black;
+            min-width: 320px;
+            position: relative;
+            -webkit-transition: box-shadow 250ms;
+            transition: box-shadow 250ms;
+        }
+
+        .ihnb {
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            height: 48px;
+            line-height: normal;
+            padding: 0 4px;
+            padding-left: 30px;
+            -webkit-flex: 0 0 auto;
+            flex: 0 0 auto;
+            -webkit-box-pack: flex-end;
+            -webkit-justify-content: flex-end;
+            justify-content: flex-end;
+        }
+
+        .ihnmbi:first-child {
+            padding-left: 4px;
+        }
+        .ihnmbi {
+            padding: 4px;
+        }
+        .ihnmbi {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .inhnll .ihnb {
+            float: right;
+            padding-left: 32px;
+        }
+
+        .ihnmb {
+            position: relative;
+        }
+
+        .ihnmb, .inhnll .ihnmb {
+            float: right;
+            position: relative;
+        }
+
+        .ihnmb, .inhnll .ihnmb {
+            float: right;
+        }
+
+        .ihntc {
+            line-height: normal;
+            color: var(--lux-black);
+        }
+
+        .ihnbl {
+            display: inline-block;
+        }
+
+        .ihnbl .ihnbla {
+            display: inline-block;
+            line-height: 24px;
+            vertical-align: middle;
+            font-size: 14.107px;
+            text-align: center;
+            padding: 5px;
+            margin: 0 5px;
+        }
+
+        .ihnblasi {
+            min-width: 46.978px;
+        }
+
+        .ihnmbiw {
+            position: relative;
+        }
+
+        .sombihn {
+            display: inline-block;
+            outline: none;
+            vertical-align: middle;
+            -webkit-border-radius: 2px;
+            border-radius: 2px;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            height: 40px;
+            width: 40px;
+            color: var(--lux-true-black);
+            cursor: pointer;
+            text-decoration: none;
+            top: 1px;
+            position: relative;
+            border-radius: 50%;
+            transition: 0.3s ease-in-out;
+        }
+        .ihnmbi .sombihn, .ihnmbi .sombihn:hover, .ihnmbi .sombihn:focus {
+            opacity: 1;
+        }
+
+        .ihnl a {
+            color: inherit;
+        }
+
+        .inhnt svg, .inhnt .inhnt, .inhnt {
+            color: rgba(255,255,255,0.87);
+        }
+
+        .ihnl svg {
+            color: var(--lux-black);
+            opacity: 1;
+            width: 20px;
+            height: 20px;
+            padding: 10px;
+            fill: currentColor;
+        }
+
+        a.sombihn {
+            color: var(--lux-true-black);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .ihnmbi .sombihn {
+            background-position: -64px -29px;
+        }
+        .inhnt, .sombihn:hover {
+            background-color: rgba(60,64,67,.08);
+        }
+        .sombihn:focus:not(:focus-visible), .sombihn:hover, .sombihn:active {
+            outline: none;
+        }
+
+        /* Search/Chat Toggle Styles */
+        .searchChatToggleWrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 17.944px;
+            background: var(--lux-system-light-grey);
+            border-radius: 24px;
+            padding: 4px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggleButton {
+            padding: 6px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 20px;
+            font-size: 14.107px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            color: var(--lux-dark-grey);
+            outline: none;
+            position: relative;
+            font-weight: 500;
+            min-width: 90px;
+        }
+
+        .toggleButton:hover:not(.active) {
+            color: var(--lux-black);
+        }
+
+        .toggleButton.active {
+            background: var(--lux-white);
+            color: var(--lux-black);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Chat Mode Styles */
+        .searchBarWrapper.chatMode .searchBarIndex {
+            border-radius: 24px;
+        }
+
+        .searchBarWrapper.chatMode .deleteSearchBarContentsButton {
+            display: none !important;
+        }
+
+        .searchBarWrapper.chatMode .visualSearchButton {
+            display: none !important;
+        }
+
+        .searchBarWrapper.chatMode .aiGenerationButton {
+            display: none !important;
+        }
+
+        .searchBarWrapper.chatMode .searchButtonIndex {
+            display: flex !important;
+        }
+
+        .searchBarWrapper.chatMode .searchButtonIndexIcon svg {
+            transform: none;
+        }
+
+        /* In chat mode, show logo instead of search icon */
+        .searchBarWrapper.chatMode .searchIcon {
+            display: none !important;
+        }
+
+        .searchBarWrapper.chatMode .luxxleLogo {
+            display: flex !important;
+        }
+
+        .searchBarWrapper.chatMode.notEmpty .searchBoxIndex {
+            padding-left: 7.057px;
+        }
+
+        /* Hide autocomplete container in chat mode */
+        .searchBarWrapper.chatMode ~ form #autocompleteContainer,
+        .chatMode #autocompleteContainer {
+            display: none !important;
+        }
+
+        /* Chat send button arrow icon */
+        .luxChatMessageSend {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Chat Button Styling (matches searchButtonIndex) */
+        .luxChatButtonIndex {
+            border: none;
+            background-color: transparent;
+            height: auto;
+            border-radius: 2.618px;
+            margin-top: 0;
+            width: auto;
+            margin-right: 9.69px;
+            justify-content: center;
+            outline: 0 !important;
+            cursor: pointer;
+            color: var(--lux-black);
+            position: relative;
+            padding: 0;
+            display: none;
+            align-items: center;
+        }
+
+        .searchBarWrapper.chatMode .luxChatButtonIndex {
+            display: flex !important;
+        }
+
+        .searchBarWrapper.chatMode .searchButtonIndex {
+            display: none !important;
+        }
+
+        .luxChatButtonIndexIcon {
+            margin-right: 0;
+            vertical-align: middle !important;
+            padding: 6.854px;
+            overflow: visible;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .luxChatButtonIndexIcon svg {
+            height: 18px;
+            width: 18px;
+            position: relative;
+        }
+
+        .luxChatButtonIndexIcon:hover {
+            background: var(--lux-system-light-grey);
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .luxChatButtonIndex:before,
+        .luxChatButtonIndex:after {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .luxChatButtonIndex:before {
+            height: 10px;
+            width: 10px;
+            background-color: var(--lux-light-grey);
+            transform: translate3d(-50%, 50%, 0) rotate(45deg);
+            top: calc(100% + 4px);
+            content: "";
+            position: absolute;
+            z-index: 11111;
+            pointer-events: none;
+            left: 50%;
+            display: none !important;
+        }
+
+        .luxChatButtonIndex:after {
+            font-size: 12px;
+            line-height: 150%;
+            white-space: nowrap;
+            top: calc(100% + 14px);
+            content: attr(aria-label) "";
+            color: var(--lux-white);
+            border-radius: 8px;
+            position: absolute;
+            padding: 11.09px 14.107px;
+            background-color: var(--lux-light-grey);
+            z-index: 11111;
+            pointer-events: none;
+            transform: translate3d(-50%, 0, 0);
+            left: 50%;
+        }
+
+        .luxChatButtonIndex:hover:before,
+        .luxChatButtonIndex:hover:after {
+            opacity: 1;
+        }
+
+        @media screen and (max-height: 650px) {
+            .mainSection {
+                top: 59.95px;
+            }
+        }
+
+        @media screen and (max-width: 750px) {
+            .searchBarWrapper.notEmpty {
+                margin-left: 0px;
+            }
+        }
+
+        @media screen and (max-width: 505px) {
+            .mainSection .logoContainer {
+                max-width: 36px;
+                max-height: 22px;
+                min-height: 22px;
+            }
+            .mainSection .titleContainer {
+                width: 48.58%;
+                max-width: 193px;
+                max-height: 54px;
+                min-height: 54px;
+            }
+            .mainSection .aboutInformation {
+                margin-top: 29.034px;
+            }
+
+        }
+        @media only screen and (min-device-width: 320px) and (max-device-width: 1023px) {
+            .mainSectionWrapper {
+                min-height: 450px;
+            }
+            .mainSection {
+                min-height: 145.48px;
+                padding-left: 0;
+                width: 100%;
+                max-width: 630px;
+                position: absolute;
+                margin-top: unset;
+                height: unset;
+            }
+            .searchBarWrapper {
+                margin-top: 17.944px;
+            }
+            #searchForm {
+                width: 100%;
+                z-index: 1111;
+                display: block;
+                position: relative;
+                float: left;
+            }
+            .fullscreenAutocompleteSearchForm {
+                position: fixed;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                border-radius: 0;
+                overflow: auto;
+                padding: 0;
+            }
+            #searchForm.fullscreenAutocompleteSearchForm {
+                position: fixed;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                border-radius: 0;
+                overflow: auto;
+                padding: 0;
+                z-index: 1112;
+            }
+            .autocompleteContainer {
+                width: 100%;
+            }
+            .notEmpty .autocompleteContainer {
+                max-width: 100%;
+            }
+            .autocompleteLinkMobile {
+                display: none !important;
+            }
+            .mainSection .aboutInformation {
+                margin-top: 11.09px;
+            }
+            #firstword {
+                font-size: 16px;
+            }
+            .searchButtonIndex:after,
+            .visualSearchButton:after,
+            .deleteSearchBarContentsButton:after,
+            .aiGenerationButton:after,
+            .luxChatButtonIndex:after {
+                display: none !important;
+            }
+            .searchButtonIndex:before,
+            .visualSearchButton:before,
+            .deleteSearchBarContentsButton:before,
+            .aiGenerationButton:before,
+            .luxChatButtonIndex:before {
+                display: none !important;
+            }
+            .space {
+                min-height: unset;
+            }
+            a.indexHeaderNeoLink {
+                display: none;
+            }
+
+            .sombihn {
+                margin-right: 0px;
+            }
+
+            .autocompleteDescription {
+                font-size: 12px;
+            }
+            .searchIconWrapper {
+                display: flex !important;
+            }
+            .searchBarIndex .searchIconWrapper {
+                display: flex !important;
+            }
+            .searchBarFullscreenAutocomplete .searchIconWrapper {
+                display: none !important;
+            }
+            .floor {
+                position: sticky;
+                bottom: 0;
+            }
+            .searchButtonIndex {
+                display: none;
+            }
+            .searchBarIndex:not(.searchBarFullscreenAutocomplete) .deleteSearchBarContentsButton:has(+ .searchButtonIndex) {
+                margin-right: 11.09px;
+            }
+
+            .searchBarWrapper.chatMode .searchButtonIndex {
+                display: none !important;
+            }
+
+            .searchBarWrapper.chatMode .luxChatButtonIndex {
+                display: flex !important;
+            }
+            
+            .aiGenerationButton {
+                margin-right: 11.09px;
+            }
+
+            .luxChatButtonIndex {
+                margin-right: 9.69px;
+            }
+
+            .searchChatToggleWrapper {
+                margin-top: 11.09px;
+                padding: 3px;
+            }
+
+            .toggleButton {
+                font-size: 13px;
+                padding: 5px 16px;
+                min-width: 80px;
+            }
+
+            .chatMode .searchBoxIndex {
+                padding-left: 7.057px;
+            }
+
+        }
+        @media (prefers-color-scheme: dark) {
+            body,
+            html {
+                background: var(--lux-black);
+            }
+            a {
+                color: var(--lux-white);
+                text-decoration: none;
+            }
+            .wrapperIndex {
+                background: var(--lux-black);
+            }
+            .indexHeader {
+                background-color: transparent;
+            }
+            .titleContainer img {
+                width: 100%;
+            }
+            .floor {
+                background: var(--lux-dark-grey);
+            }
+            .searchBarIndex {
+                background: var(--lux-black);
+                box-shadow: none;
+                border: 1px solid var(--lux-dark-grey);
+            }
+            .searchBarIndex:hover {
+                background-color: var(--lux-dark-grey);
+                border: 1px solid transparent;
+                box-shadow: 0 4px 6px 0 var(--lux-dark-black) !important;
+            }
+            .searchBarIndex:focus {
+                background-color: var(--lux-dark-grey);
+                box-shadow: 0 4px 6px 0 var(--lux-dark-black);
+                border: 1px solid transparent;
+            }
+            .searchBarIndex:focus-within {
+                background-color: var(--lux-dark-grey);
+                box-shadow: 0 4px 6px 0 var(--lux-dark-black);
+                border: 1px solid transparent;
+            }
+            .searchBoxInitial {
+                box-shadow: none;
+                border: 1px solid var(--lux-dark-grey);
+                background: var(--lux-black);
+            }
+            .searchBoxInitial:focus-within:has(#searchBox:placeholder-shown) {
+                box-shadow: none;
+                border: 1px solid var(--lux-dark-grey);
+                background: var(--lux-black);
+            }
+            .autocompleteActive {
+                box-shadow: 0 4px 6px 0 var(--lux-dark-black) !important;
+                background-color: var(--lux-dark-grey) !important;
+            }
+            .searchButtonIndex {
+                color: var(--lux-white);
+            }
+            .searchButtonIndexIcon:hover {
+                background: var(--lux-light-grey);
+            }
+            .deleteSearchBarContentsButtonIcon:hover {
+                background: var(--lux-light-grey);
+            }
+            .visualSearchButtonIcon:hover {
+                background: var(--lux-light-grey);
+            }
+            .aiGenerationButtonIcon:hover {
+                background: var(--lux-light-grey);
+            }
+            .searchButtonIndex img {
+                filter: brightness(0) invert(1) !important;
+            }
+            .searchBoxIndex {
+                color: var(--lux-white);
+            }
+            .deleteSearchBarContentsButton {
+                color: var(--lux-white);
+            }
+            .deleteSearchBarContentsButton img {
+                filter: brightness(0) invert(1) !important;
+            }
+            .autocompleteContainer {
+                background-color: var(--lux-dark-grey);
+                border-top: 1px solid var(--lux-light-grey);
+                box-shadow: 0 4px 6px 0 var(--lux-dark-black);
+                color: var(--lux-white);
+            }
+            .autocompleteContainer a.selected {
+                background: var(--lux-black);
+            }
+            .autocompleteLink {
+                color: var(--lux-white);
+            }
+            .searchIcon {
+                color: var(--lux-white);
+            }
+            .luxxleLogo {
+                content: url(assets/images/LuxxleLogoSvgOptimizedffffff.svg);
+            }
+            .autocompleteLink:hover {
+                color: var(--lux-white) !important;
+                background: var(--lux-black);
+            }
+            .autocompleteLink a:hover {
+                color: var(--lux-white) !important;
+            }
+            .autocompleteLinkAnswerWithAi {
+                background: var(--lux-dark-light-grey);
+            }
+            .autocompleteLinkAnswerWithAi .autocompleteIcon {
+                background: var(--lux-dark-grey)
+            }
+            .aboutInformation {
+                color: var(--lux-white);
+            }
+            #firstword {
+                color: var(--lux-white) !important;
+            }
+            #secondword {
+                color: var(--lux-white);
+            }
+            .indexMessages {
+                color: var(--lux-white);
+            }
+            .aboutInformation a {
+                color: var(--lux-white);
+            }
+            .visualSearchButton {
+                color: var(--lux-white);
+            }
+            .aiGenerationButton {
+                color: var(--lux-white);
+            }
+            .hideFullscreenAutocompleteButton {
+                color: var(--lux-white);
+            }
+            .searchBarFullscreenAutocomplete {
+                background: var(--lux-dark-grey) !important;
+                border: none !important;
+                border-bottom: 1px solid var(--lux-light-grey) !important;
+            }
+            .autocompleteName {
+                color: var(--lux-white);
+            }
+            .autocompleteDescription {
+                color: var(--lux-system-grey);
+            }
+            @keyframes spacespin {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            .space {
+                filter: brightness(0.4);
+            }
+            .blurredBackground { 
+                filter: brightness(0.4) blur(8px);
+            }
+            .wrapperIndex {
+                background: var(--lux-light-black);
+            }
+            .ihntc {
+                color: var(--lux-white);
+            }
+
+            a.indexHeaderNeoLink {
+                color: var(--lux-system-grey);
+            }
+
+            .inhnt, .sombihn:hover {
+                background-color: var(--lux-dark-grey);
+            }
+
+            .ihnl svg {
+                color: var(--lux-light-grey);
+            }
+            ::-webkit-input-placeholder { 
+                color: var(--lux-white);
+            }
+            :-moz-placeholder { 
+                color: var(--lux-white);
+                opacity: 1;
+            }
+            ::-moz-placeholder { 
+                color: var(--lux-white);
+                opacity: 1;
+            }
+            :-ms-input-placeholder { 
+                color: var(--lux-white);
+            }
+            ::-ms-input-placeholder { 
+                color: var(--lux-white);
+            }
+            ::placeholder { 
+                color: var(--lux-white);
+            }
+
+            /* Toggle button dark mode */
+            .searchChatToggleWrapper {
+                background: var(--lux-dark-grey);
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+            }
+
+            .toggleButton {
+                background: transparent;
+                color: var(--lux-system-grey);
+            }
+
+            .toggleButton:hover:not(.active) {
+                color: var(--lux-white);
+            }
+
+            .toggleButton.active {
+                background: var(--lux-light-black);
+                color: var(--lux-white);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            }
+
+            /* Chat button dark mode */
+            .luxChatButtonIndex {
+                color: var(--lux-white);
+            }
+
+            .luxChatButtonIndexIcon:hover {
+                background: var(--lux-light-grey);
+            }
+
+        }
+
+	
+
+/* Shared viewport geometry; each page retains its existing theme and controls. */
+html.dailyHomepage { color-scheme: light dark; }
+html.dailyHomepage .wrapperIndex { min-height: 100vh; min-height: 100svh; }
+html.dailyHomepage .mainSectionWrapper {
+    height: calc(100vh - 46.978px);
+    height: calc(100svh - 46.978px);
+    min-height: 0;
+}
+/* Match the browser extension new-tab search placement. */
+html.dailyHomepage .mainSection { top: calc(50% - 140px - 47px - 47px); }
+html.dailyHomepage #space.dailyBackground,
+html.dailyChat #space.dailyBackground {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #ededed;
+    pointer-events: none;
+}
+html.dailyHomepage #space.dailyBackground { filter: none; animation: none; }
+/* Both pages reserve the same viewport art space, independent of footer DOM.
+   Capping both native dimensions preserves the complete portrait on every ratio. */
+html.dailyHomepage .dailyBackgroundImage,
+html.dailyChat .dailyBackgroundImage {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 46.978px;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - 46.978px);
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+}
+@media (max-aspect-ratio: 3/5) {
+    html[data-background-device="mobile"] .dailyBackgroundImage {
+        mask-image: linear-gradient(to bottom, transparent, #000 5%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%);
+    }
+}
+@media (min-aspect-ratio: 2/3) {
+    html[data-background-device="mobile"] .dailyBackgroundImage {
+        mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    }
+}
+html.dailyHomepage #space.dailyBackground.blurredBackground { filter: blur(8px); }
+html[data-background-device="desktop"] #space.dailyBackground .dailyBackgroundImage {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    transform: none;
+    object-fit: cover;
+    object-position: center;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+@media not all and (prefers-color-scheme: dark) {
+    html.dailyHomepage {
+        background: #ededed;
+        --lux-slide-menu-bg: #f8f8fa;
+        --lux-slide-menu-border: #ebebeb;
+        --lux-slide-menu-hover: #ebebeb;
+        --lux-slide-menu-text: #252525;
+        --lux-slide-menu-muted: #6b6c71;
+    }
+    html.dailyHomepage body,
+    html.dailyHomepage .wrapperIndex { background: #ededed; color: #252525; }
+    html.dailyHomepage .floor { background: #252525; }
+    html.dailyHomepage a,
+    html.dailyHomepage a:hover,
+    html.dailyHomepage .indexHeaderNeoLink,
+    html.dailyHomepage .ihntc,
+    html.dailyHomepage .aboutInformation,
+    html.dailyHomepage .aboutInformation a,
+    html.dailyHomepage #firstword,
+    html.dailyHomepage #secondword,
+    html.dailyHomepage .indexMessages { color: #252525 !important; }
+    html.dailyHomepage .floorInformationBlock a { color: #ccc !important; }
+    html.dailyHomepage .floorInformationBlock a:hover { color: #fff !important; }
+    html.dailyHomepage .logoContainer,
+    html.dailyHomepage .titleContainer { filter: brightness(0); }
+    html.dailyHomepage .searchBarIndex,
+    html.dailyHomepage .searchBoxInitial,
+    html.dailyHomepage .searchBoxInitial:focus-within:has(#searchBox:placeholder-shown) {
+        background: #fff;
+        border: 1px solid #cbcbcb;
+        box-shadow: none;
+    }
+    html.dailyHomepage .searchBarIndex:hover,
+    html.dailyHomepage .searchBarIndex:focus,
+    html.dailyHomepage .searchBarIndex:focus-within {
+        background: #fff;
+        border-color: #cbcbcb;
+        box-shadow: 0 4px 6px rgba(33,33,33,.18);
+    }
+    html.dailyHomepage .searchBoxIndex,
+    html.dailyHomepage .searchButtonIndex,
+    html.dailyHomepage .deleteSearchBarContentsButton,
+    html.dailyHomepage .visualSearchButton,
+    html.dailyHomepage .aiGenerationButton,
+    html.dailyHomepage .luxChatButtonIndex,
+    html.dailyHomepage .hideFullscreenAutocompleteButton,
+    html.dailyHomepage .searchIcon { color: #252525 !important; }
+    html.dailyHomepage .searchBoxIndex::placeholder { color: #666; }
+    html.dailyHomepage .searchButtonIndex img,
+    html.dailyHomepage .deleteSearchBarContentsButton img,
+    html.dailyHomepage .menuButton img,
+    html.dailyHomepage .luxxleLogo { filter: brightness(0) !important; }
+    html.dailyHomepage .ihnl svg { color: #666; }
+    html.dailyHomepage .inhnt,
+    html.dailyHomepage .sombihn:hover,
+    html.dailyHomepage .searchButtonIndexIcon:hover,
+    html.dailyHomepage .deleteSearchBarContentsButtonIcon:hover,
+    html.dailyHomepage .visualSearchButtonIcon:hover,
+    html.dailyHomepage .aiGenerationButtonIcon:hover,
+    html.dailyHomepage .luxChatButtonIndexIcon:hover { background: #ebebeb !important; }
+    html.dailyHomepage .searchChatToggleWrapper { background: #ebebeb; box-shadow: inset 0 1px 3px rgba(0,0,0,.1); }
+    html.dailyHomepage .toggleButton { background: transparent; color: #3f3f3f; }
+    html.dailyHomepage .toggleButton:hover:not(.active) { color: #252525; }
+    html.dailyHomepage .toggleButton.active { background: #fff; color: #252525; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    html.dailyHomepage .autocompleteActive { background: #fff !important; box-shadow: 0 4px 6px rgba(33,33,33,.18) !important; }
+    html.dailyHomepage .autocompleteContainer,
+    html.dailyHomepage .autocompleteContainerSearch,
+    html.dailyHomepage .autocompleteContainerModal {
+        background: #fff; color: #252525; border-top-color: #ebebeb;
+        box-shadow: 0 4px 6px rgba(33,33,33,.18);
+    }
+    html.dailyHomepage .autocompleteLink,
+    html.dailyHomepage .autocompleteName { color: #252525; }
+    html.dailyHomepage .autocompleteDescription,
+    html.dailyHomepage .autocompleteRemove { color: #666; }
+    html.dailyHomepage .autocompleteRemove:hover { color: #252525 !important; }
+    html.dailyHomepage .autocompleteLink:hover,
+    html.dailyHomepage .autocompleteContainer a.selected,
+    html.dailyHomepage .autocompleteContainerSearch a.selected { background: #ebebeb; color: #252525 !important; }
+    html.dailyHomepage .autocompleteLinkAnswerWithAi { background: #f8f8fa; }
+    html.dailyHomepage .autocompleteLinkAnswerWithAi .autocompleteIcon { background: #ebebeb; }
+    html.dailyHomepage .searchBarFullscreenAutocomplete { background: #fff !important; border-bottom: 1px solid #ebebeb !important; }
+    html.dailyHomepage .downloadPopUp,
+    html.dailyHomepage .androidUpdatePopUp { background: #fff !important; color: #252525 !important; border-color: #ebebeb !important; }
+    html.dailyHomepage .downloadPopUpHeaderTitle,
+    html.dailyHomepage .downloadPopUpHeaderText,
+    html.dailyHomepage .androidUpdatePopUpHeaderTitle,
+    html.dailyHomepage .androidUpdatePopUpHeaderText { color: #252525 !important; }
+    html.dailyHomepage .downloadPopUpImage,
+    html.dailyHomepage .androidUpdatePopUpImage { border-color: #ebebeb !important; }
+    html.dailyHomepage .downloadPopUpButton,
+    html.dailyHomepage .androidUpdatePopUpButton,
+    html.dailyHomepage .androidUpdatePopUpButtonNo { color: #252525 !important; }
+    html.dailyHomepage .dlbutton { color: #444 !important; background: #f3f3f3 !important; border: 1px solid #d3d3d3 !important; }
+    html.dailyHomepage .dlbutton:hover { color: #333 !important; background: #f7f7f7 !important; border-color: #c6c6c6 !important; box-shadow: 1px 1px 1px #eaeaea; }
+    html.dailyHomepage .dlbutton:active { box-shadow: inset 1px 1px 1px #dfdfdf; }
+    html.dailyHomepage .luxxleDemoButton { color: #252525; background: #fff; border-color: #ccc; }
+    html.dailyHomepage .luxxleDemoButton:hover { background: #ebebeb; }
+}
+@media (prefers-color-scheme: dark) {
+    html.dailyHomepage #slideOutMenuButtonIndex svg { color: #fff; }
+    html.dailyHomepage #space.dailyBackground { filter: brightness(0.4); }
+    html.dailyHomepage #space.dailyBackground.blurredBackground { filter: brightness(0.4) blur(8px); }
+}
+@media screen and (max-height: 650px) {
+    html.dailyHomepage .mainSection { top: 59.95px; }
+}
+@media (max-width: 680px) {
+    html.dailyHomepage .floor { position: relative; bottom: auto; }
+}
+
+/* Append at the end of dailyHomepageStyles in index.php.
+   Keep mobile artwork stable while the keyboard reduces the visible chat area. */
+@supports (height: 100svh) {
+    html.dailyHomepage[data-background-device="mobile"] #space.dailyBackground {
+        min-height: 100svh;
+    }
+}
+
+/* Choose the edge fade using the artwork canvas, not the keyboard-sized viewport.
+   Existing viewport media queries remain the fallback on older browsers. */
+@supports (container-type: size) {
+    html.dailyHomepage[data-background-device="mobile"] #space.dailyBackground {
+        container: luxxle-home-artwork / size;
+    }
+
+    html.dailyHomepage[data-background-device="mobile"] #space.dailyBackground .dailyBackgroundImage {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    @container luxxle-home-artwork (max-aspect-ratio: 3/5) {
+        html.dailyHomepage[data-background-device="mobile"] #space.dailyBackground .dailyBackgroundImage {
+            mask-image: linear-gradient(to bottom, transparent, #000 5%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%);
+        }
+    }
+
+    @container luxxle-home-artwork (min-aspect-ratio: 2/3) {
+        html.dailyHomepage[data-background-device="mobile"] #space.dailyBackground .dailyBackgroundImage {
+            mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+        }
+    }
+}
+
+        .torStatusPanel {
+            display: none;
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 1112;
+            width: min(332px, calc(100vw - 48px));
+            color: var(--lux-black);
+            pointer-events: auto;
+        }
+
+        .torStatusPanel.show {
+            display: block;
+        }
+
+        .torStatusBadge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 38px;
+            box-sizing: border-box;
+            border-radius: 999px;
+            padding: 8px 13px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(37, 37, 37, 0.12);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .torStatusDot {
+            width: 10px;
+            height: 10px;
+            flex: 0 0 10px;
+            border-radius: 50%;
+            background: var(--lux-light-middle-grey);
+        }
+
+        .torStatusPanel.tor-connected .torStatusDot {
+            background: #52d273;
+            box-shadow: 0 0 0 4px rgba(82, 210, 115, 0.18);
+        }
+
+        .torStatusPanel.tor-connecting .torStatusDot {
+            background: #d6c071;
+            box-shadow: 0 0 0 4px rgba(214, 192, 113, 0.18);
+            animation: torStatusPulse 1.45s ease-in-out infinite;
+        }
+
+        .torStatusPanel.tor-disabled .torStatusDot {
+            background: var(--lux-light-middle-grey);
+            box-shadow: none;
+        }
+
+        .torStatusTitle {
+            display: block;
+            font-size: 13px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: currentColor;
+        }
+
+        .torStatusText {
+            display: block;
+            margin-top: 1px;
+            font-size: 12px;
+            line-height: 1.2;
+            color: var(--lux-light-grey);
+        }
+
+        .torDisclaimer {
+            margin-top: 10px;
+            border-radius: 8px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(37, 37, 37, 0.12);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .torDisclaimer.hidden {
+            display: none;
+        }
+
+        .torDisclaimer h2 {
+            font-size: 15px;
+            line-height: 1.25;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        .torDisclaimer p {
+            font-size: 13px;
+            line-height: 1.45;
+            margin: 0;
+            color: var(--lux-lighter-grey);
+        }
+
+        .torDisclaimerActions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 13px;
+        }
+
+        .torDisclaimerButton {
+            min-height: 34px;
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--lux-blue);
+            color: var(--lux-white);
+            cursor: pointer;
+        }
+
+        .torDisclaimerLink {
+            min-height: 34px;
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--lux-blue);
+            cursor: pointer;
+        }
+
+        .torDisclaimerButton:hover,
+        .torDisclaimerLink:hover {
+            filter: brightness(0.94);
+        }
+
+        @keyframes torStatusPulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.65;
+            }
+            50% {
+                transform: scale(1.14);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.9);
+                opacity: 0.65;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .torStatusPanel {
+                top: 16px;
+                left: 16px;
+                width: min(320px, calc(100vw - 32px));
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body,
+            html {
+                background: var(--lux-black);
+            }
+            .torStatusPanel {
+                color: var(--lux-white);
+            }
+            .torStatusBadge,
+            .torDisclaimer {
+                background: rgba(33, 33, 33, 0.9);
+                border-color: rgba(255, 255, 255, 0.12);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            }
+            .torStatusText,
+            .torDisclaimer p {
+                color: var(--lux-system-grey);
+            }
+            .torDisclaimerLink {
+                color: var(--lux-white);
+            }
+        }
+
+[hidden] { display: none !important; }
+#space.backgroundsDisabled { background-image: none; }
+#space.backgroundFallback { background-image: none; }
+.spaceCustomBackground { animation: none; transition: none; }
+.indexHeaderNeo :focus-visible, .searchNavigationPanel :focus-visible {
+    outline: 2px solid Highlight; outline-offset: 2px;
+}
+
+
+        #accountsLoginBlack.accountsLogin {
+            width: max-content;
+            display: inline-flex;
+            flex-shrink: 0;
+            background: #c2e7ff;
+            border-radius: 24px;
+            color: #102b40;
+            text-align: center;
+            font-size: 14px;
+            transition: 0.3s;
+            user-select: none;
+        }
+    
+        .accountsLogin:hover{
+            cursor: pointer;
+            box-shadow: 0 0 0 1px rgb(0 0 0 / 5%), 0 4px 12px 1px rgb(0 0 0 / 14%);
+        }
+        
+        #accountsLoginBlack.accountsLogin a {
+            color: #102b40 !important;
+            min-width: 88px;
+            min-height: 40px;
+            box-sizing: border-box;
+            padding: 9px 20px;
+            align-items: center;
+            font: 14px/1.4 Arial, sans-serif;
+            white-space: nowrap;
+            text-decoration: none !important;
+            display: flex;
+            justify-content: center;
+        }
+    
+        .accountsLogin a:hover {
+            text-decoration: none !important;
+        }
+        
+    </style>
+    <link rel="stylesheet" href="assets/css/search-navigation.css">
+<style>
+        #topSitesWrapper, #sitesPopup, #sitesDialog, #sitesStatus {
+            --sites-panel:#fff; --sites-ink:#242424; --sites-muted:#707070;
+            --sites-line:#e4e4e7; --sites-hover:#f1f2f5; --sites-field:#f7f7f9;
+            --sites-accent:var(--lux-blue); --sites-focus:var(--lux-blue);
+            font-family:Roboto,Arial,Helvetica,sans-serif; letter-spacing:0;
+        }
+        #topSitesWrapper[hidden] { display:none; }
+        #topSitesWrapper { --sites-tile-bg:var(--lux-white); --sites-tile-border:var(--lux-light-middle-grey-accent); --sites-tile-hover:var(--lux-white); --sites-tile-shadow:rgba(33,33,33,.28); color:var(--sites-ink); position:relative; width:fit-content; max-width:min(740px,calc(100% - 2 * var(--sites-gutter))); --sites-gutter:44px; display:block; margin:28px auto 0; }
+        .sitesGrid { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:max-content; max-width:100%; min-width:0; }
+        .siteItem { position:relative; flex:0 0 80px; width:80px; height:104px; border-radius:24px; }
+        #topSitesWrapper .topSite, #topSitesWrapper .siteAdd { position:relative; width:80px; height:104px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:6px 2px; box-sizing:border-box; background:transparent; border:0; border-radius:24px; color:inherit; text-decoration:none; font:inherit; cursor:pointer; }
+        #topSitesWrapper .topSite:hover, #topSitesWrapper .siteAdd:hover { background:transparent; }
+        #topSitesWrapper .topSiteIcon, #topSitesWrapper .siteAdd > svg { width:60px; height:60px; margin:0; flex-shrink:0; border-radius:50%; background:var(--sites-tile-bg); border:1px solid var(--sites-tile-border); box-sizing:border-box; display:grid; place-items:center; font-size:24px; transition:background .15s,box-shadow .15s; }
+        #topSitesWrapper .topSite:hover .topSiteIcon, #topSitesWrapper .siteAdd:hover > svg { background:var(--sites-tile-hover); border-color:transparent; box-shadow:0 4px 6px var(--sites-tile-shadow); }
+        #topSitesWrapper .siteAdd { flex:0 0 80px; }
+        #topSitesWrapper .topSiteIcon img { width:28px; height:28px; object-fit:contain; border-radius:4px; }
+        #topSitesWrapper .siteAdd > svg { padding:18px; color:inherit; }
+        .siteLabel, .siteAdd > span { display:block; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; font-size:12px; line-height:18px; margin-top:8px; font-weight:500; }
+        #topSitesWrapper .siteOptions, #topSitesWrapper .sitesMore { display:grid; place-items:center; padding:6px; width:30px; height:30px; border:0; border-radius:50%; color:inherit; background:transparent; cursor:pointer; flex-shrink:0; }
+        #topSitesWrapper .siteOptions { position:absolute; top:0; right:0; z-index:1111; background:var(--sites-panel); color:var(--sites-ink); box-shadow:0 2px 8px #0002; opacity:0; transition:opacity .15s; }
+        .siteItem:hover .siteOptions, .siteItem:focus-within .siteOptions { opacity:1 !important; }
+        #topSitesWrapper .sitesMore { position:absolute; left:calc(100% + 8px); top:21px; margin:0; }
+        #topSitesWrapper .sitesMore:only-child { position:static; margin:21px auto 0; }
+        #topSitesWrapper .sitesMore:hover { background:color-mix(in srgb,var(--sites-panel) 65%,transparent); }
+        #topSitesWrapper button svg { width:18px; height:18px; }
+        #topSitesWrapper .dragging { opacity:.35; }
+        #topSitesWrapper .dropTarget { outline:2px solid var(--sites-focus); outline-offset:2px; }
+        #topSitesWrapper :focus-visible, #sitesPopup :focus-visible, #sitesDialog :focus-visible { outline:2px solid var(--sites-focus); outline-offset:3px; }
+        #sitesPopup { position:fixed; inset:auto; margin:0; padding:8px; width:254px; max-width:calc(100vw - 24px); box-sizing:border-box; border:1px solid var(--sites-line); border-radius:24px; background:var(--sites-panel); color:var(--sites-ink); box-shadow:0 12px 48px #0003,0 2px 6px #0001; }
+        #sitesPopup > button { display:flex; align-items:center; gap:12px; width:100%; min-height:44px; padding:10px 12px; border:0; border-radius:16px; font:500 13px/20px Roboto,Arial,sans-serif; color:inherit; background:transparent; text-align:left; cursor:pointer; }
+        #sitesPopup > button svg { width:20px; height:20px; flex-shrink:0; color:var(--sites-muted); }
+        #sitesPopup > button:hover, #sitesPopup > button:focus-visible { background:var(--sites-hover); }
+        #sitesPopup > button:disabled { opacity:.4; cursor:default; }
+        #sitesPopup hr { border:0; border-top:1px solid var(--sites-line); margin:6px 10px; }
+        #sitesDialog { width:440px; max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); box-sizing:border-box; overflow:auto; margin:auto; padding:28px; background:var(--sites-panel); color:var(--sites-ink); border:1px solid var(--sites-line); border-radius:24px; box-shadow:0 24px 80px #0004; text-align:left; }
+        #sitesDialog::backdrop { background:#0006; backdrop-filter:blur(5px); }
+        #sitesDialog header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:26px; }
+        #sitesDialog h2 { margin:0; font-size:22px; line-height:28px; font-weight:500; }
+        #sitesDialog #sitesDone { width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--sites-muted); cursor:pointer; }
+        #sitesDialog #sitesDone:hover { background:var(--sites-hover); }
+        #sitesDone svg { width:20px; height:20px; }
+        #favoriteForm { display:flex; flex-direction:column; gap:20px; margin:0; }
+        #favoriteForm label { display:flex; flex-direction:column; gap:8px; font-size:13px; line-height:18px; font-weight:500; }
+        #favoriteForm input { width:100%; min-width:0; height:48px; padding:0 14px; border:1px solid var(--sites-line); border-radius:12px; box-sizing:border-box; background:var(--sites-field); color:inherit; font:400 15px/22px Roboto,Arial,sans-serif; }
+        #favoriteForm input::placeholder { color:var(--sites-muted); }
+        #favoriteForm input:focus { background:var(--sites-panel); border-color:var(--sites-focus); outline:2px solid color-mix(in srgb,var(--sites-focus) 25%,transparent); outline-offset:0; }
+        .favoriteActions { display:flex; gap:10px; justify-content:flex-end; margin-top:4px; }
+        #favoriteForm .favoriteActions button { min-width:96px; min-height:44px; padding:10px 20px; border:1px solid var(--sites-line); border-radius:24px; font:500 14px/20px Roboto,Arial,sans-serif; cursor:pointer; background:var(--sites-panel); color:inherit; }
+        #favoriteForm .favoriteActions #favoriteSave { border-color:transparent; background:var(--sites-accent); color:#fff; }
+        #favoriteForm .favoriteActions #favoriteSave:disabled { background:var(--sites-hover); color:var(--sites-muted); cursor:default; }
+        #favoriteForm #editCancel:hover { background:var(--sites-hover); }
+        #favoriteError { color:#c02b3e; font-size:13px; line-height:18px; margin:0; }
+        #favoriteError:empty { display:none; }
+        #sitesStatus { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); max-width:calc(100% - 32px); z-index:1115; font-size:13px; border-radius:24px; padding:10px 20px; color:var(--sites-ink); background:var(--sites-panel); box-shadow:0 4px 20px #0002; }
+        #sitesStatus:empty { display:none; }
+        @media(prefers-color-scheme:dark) {
+            #topSitesWrapper { --sites-tile-bg:var(--lux-black); --sites-tile-border:var(--lux-dark-grey); --sites-tile-hover:var(--lux-dark-grey); --sites-tile-shadow:var(--lux-dark-black); }
+            #topSitesWrapper, #sitesPopup, #sitesDialog, #sitesStatus { --sites-panel:#242426; --sites-ink:#f5f5f7; --sites-muted:#aaaab0; --sites-line:#414145; --sites-hover:#343438; --sites-field:#1b1b1d; --sites-accent:#1649d8; --sites-focus:#99c3ff; }
+            #favoriteError { color:#ff9ca8; }
+        }
+        @media(hover:none) { #topSitesWrapper .siteOptions { opacity:1; } }
+        @media(max-width:480px) { #sitesDialog { padding:24px; } .sitesGrid { gap:4px; } #topSitesWrapper { gap:4px; } }
+        @media(prefers-reduced-motion:reduce) { #topSitesWrapper * { transition:none !important; } }
+        html.dailyHomepage #topSitesWrapper :is(.siteLabel, .siteAdd > span) {
+            box-sizing:border-box; width:auto; max-width:100%; padding-inline:5px;
+            border-radius:4px; color:var(--sites-ink); background:var(--sites-panel);
+        }
+        html.dailyHomepage #topSitesWrapper .sitesMore { background:var(--sites-panel); }
+    </style>
+</head>
+<body>
+<div class="wrapperIndex" id="wrapperIndex"><div class="mainSectionWrapper" id="mainSectionWrapper">
+<div class="indexHeaderNeo">
+                <a class="indexHeaderNeoLink" href="https://luxxle.com/downloads" data-home-label="downloads">
+                    Downloads                </a>
+                <a class="indexHeaderNeoLink" href="https://luxxle.com/lenses" data-home-label="lenses">
+                    Lenses                </a>
+                <div class="indexHeaderNeoRight">
+                    <div class="ihnl inhnll inhnt">
+                        <div class="ihnb ihnbc">
+                            <div>
+                                <div class="ihntc">
+                                                                        <div class="ihnbl luxChatRedirectButton" id="luxChatRedirectButton"><a class="ihnbla ihnblasi" id="luxChatRedirectButtonLink" href="https://luxxle.com/luxchat" data-home-label="luxChat">LuxChat</a></div>
+                                    <div class="ihnbl changeSearchToImagesButton" id="changeSearchToImagesButton"><a class="ihnbla ihnblasi" id="changeSearchToImagesButtonLink" data-home-label="images" href="https://luxxle.com/luximages">Images</a></div>
+                                </div>
+                            </div>
+                            <div class="ihnmb">
+                                <div class="ihnmbw">
+                                    <div class="ihnmbi ihnmbis">
+                                        <div class="ihnmbiw">
+                                            <div class="searchNavigation searchNavigation--home"><button type="button" class="searchNavigationIconButton" data-search-panel="searchAppsPanel" aria-label="Luxxle apps" aria-haspopup="dialog" aria-controls="searchAppsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.169 22h-7.48a.833.833 0 0 1-.832-.833V12c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833v9.167c0 .46-.372.833-.831.833m-.831-9.167H14.52v7.5h5.818zm.83-3.333h-7.48a.833.833 0 0 1-.831-.833V2.833c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833v5.834c0 .46-.372.833-.831.833m-.83-5.833H14.52v4.166h5.818zM10.312 22h-7.48A.833.833 0 0 1 2 21.167v-5.834c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833v5.834c0 .46-.372.833-.831.833m-.831-5.833H3.663v4.166h5.818zm.83-3.334h-7.48A.833.833 0 0 1 2 12V2.833c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833V12c0 .46-.372.833-.831.833m-.83-9.166H3.663v7.5h5.818z" clip-rule="evenodd"/></svg></button><div class="accountsLogin" id="accountsLoginBlack"><a href="https://luxxle.com/login?redirect=%2F" data-home-label="signIn">Sign In</a></div><button type="button" class="searchNavigationAvatar" data-search-panel="searchAccountPanel" aria-label="Account" aria-haspopup="dialog" aria-controls="searchAccountPanel" aria-expanded="false" hidden="" id="homeAccount" data-avatar=""><img class="searchProfileImage" src="assets/images/defaultuser.png" data-alt-src="assets/images/defaultuser.png" alt="" referrerpolicy="no-referrer"></button></div><dialog class="searchNavigationPanel" id="searchAppsPanel" aria-label="Luxxle apps"><nav class="searchAppsGrid" aria-label="Luxxle apps"><button class="searchApp" type="button" data-search-panel="searchAccountPanel" aria-haspopup="dialog" aria-controls="searchAccountPanel" aria-expanded="false"><span class="searchAppIcon searchAppIcon--account" data-avatar=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.95a5.306 5.306 0 0 0-5.3 5.3 5.3 5.3 0 0 0 3.04 4.79c-3.026.92-5.29 3.617-5.29 6.71v.5a.8.8 0 0 0 .8.8h13.5a.8.8 0 0 0 .8-.8v-.5c0-3.093-2.264-5.79-5.29-6.71a5.3 5.3 0 0 0 3.04-4.79c0-2.923-2.377-5.3-5.3-5.3m-3.7 5.3c0-2.04 1.66-3.7 3.7-3.7s3.7 1.66 3.7 3.7-1.66 3.7-3.7 3.7-3.7-1.66-3.7-3.7M12 14.3c3.119 0 5.764 2.333 5.94 5.15H6.06c.176-2.817 2.82-5.15 5.94-5.15" clip-rule="evenodd"/></svg></span><span data-home-label="account">Account</span></button><a class="searchApp" href="https://luxxle.com/luxsearch"><span class="searchAppIcon searchAppIcon--search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.498 2a8.498 8.498 0 1 0 5.843 14.67l4.292 4.291a.8.8 0 1 0 1.131-1.13l-4.367-4.368A8.498 8.498 0 0 0 10.499 2M3.6 10.498a6.898 6.898 0 1 1 13.797 0 6.898 6.898 0 0 1-13.797 0" clip-rule="evenodd"/></svg></span><span data-home-label="search">Search</span></a><a class="searchApp" href="https://luxxle.com/luxchat"><span class="searchAppIcon searchAppIcon--chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M17.714 2c.328 0 .614.223.693.541l.247.986a2.5 2.5 0 0 0 1.819 1.82l.986.246a.714.714 0 0 1 0 1.386l-.986.246a2.5 2.5 0 0 0-1.82 1.82l-.246.985a.714.714 0 0 1-1.386 0l-.246-.986a2.5 2.5 0 0 0-1.82-1.819l-.985-.246a.714.714 0 0 1 0-1.386l.986-.247a2.5 2.5 0 0 0 1.819-1.819l.246-.986A.714.714 0 0 1 17.714 2m0 2.949a3.9 3.9 0 0 1-1.337 1.337c.548.33 1.007.79 1.337 1.337.33-.548.79-1.007 1.337-1.337a3.9 3.9 0 0 1-1.337-1.337m-8.571-.092c.319 0 .6.212.687.518l.774 2.71a3.57 3.57 0 0 0 2.453 2.454l2.71.774a.714.714 0 0 1 0 1.374l-2.71.774a3.57 3.57 0 0 0-2.453 2.453l-.774 2.71a.714.714 0 0 1-1.374 0l-.774-2.71a3.57 3.57 0 0 0-2.453-2.453l-2.71-.774a.714.714 0 0 1 0-1.374l2.71-.774a3.57 3.57 0 0 0 2.453-2.453l.774-2.71a.714.714 0 0 1 .687-.519m0 3.314-.088.307a5 5 0 0 1-3.434 3.434L5.314 12l.307.088a5 5 0 0 1 3.434 3.434l.088.306.088-.306a5 5 0 0 1 3.434-3.434L12.97 12l-.306-.088A5 5 0 0 1 9.23 8.478zm7.143 6.686c.307 0 .58.197.677.489l.376 1.126c.142.426.477.761.903.903l1.127.376a.714.714 0 0 1 0 1.355l-1.127.376a1.43 1.43 0 0 0-.903.903l-.376 1.127a.714.714 0 0 1-1.355 0l-.375-1.127a1.43 1.43 0 0 0-.904-.903l-1.126-.376a.714.714 0 0 1 0-1.355l1.126-.376a1.43 1.43 0 0 0 .904-.903l.375-1.126a.71.71 0 0 1 .678-.489m0 2.7a2.9 2.9 0 0 1-.871.872c.35.223.647.52.87.87a2.9 2.9 0 0 1 .872-.87 2.9 2.9 0 0 1-.871-.871" clip-rule="evenodd"/></svg></span><span data-home-label="luxChat">LuxChat</span></a><a class="searchApp" href="https://luxxle.com/preferences"><span class="searchAppIcon searchAppIcon--preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8.75 3.63C8.907 2.69 9.72 2 10.675 2h2.65c.955 0 1.769.69 1.925 1.63l.219 1.31c.017.104.095.23.256.319q.127.07.25.145c.157.095.306.1.405.062L17.624 5a1.95 1.95 0 0 1 2.374.852l1.325 2.296a1.95 1.95 0 0 1-.45 2.482l-1.026.845c-.081.067-.151.198-.148.38a8 8 0 0 1 0 .29c-.003.182.067.313.148.38l1.027.845c.736.606.926 1.656.45 2.482l-1.326 2.296a1.95 1.95 0 0 1-2.375.852l-1.243-.466c-.099-.037-.248-.033-.405.062q-.123.075-.25.145c-.16.089-.24.215-.256.32l-.219 1.309A1.95 1.95 0 0 1 13.326 22h-2.652c-.953 0-1.767-.69-1.924-1.63l-.218-1.31c-.018-.104-.096-.23-.256-.319a8 8 0 0 1-.251-.145c-.157-.095-.306-.1-.405-.062L6.377 19a1.95 1.95 0 0 1-2.375-.852l-1.325-2.296a1.95 1.95 0 0 1 .45-2.482l1.026-.845.51.619-.51-.619c.081-.067.151-.198.148-.38a8 8 0 0 1 0-.29c.003-.182-.067-.313-.148-.38l-1.027-.845a1.95 1.95 0 0 1-.45-2.482l1.326-2.296A1.95 1.95 0 0 1 6.377 5l1.243.466c.1.037.248.033.405-.062q.124-.075.25-.145c.161-.089.24-.215.257-.32zm1.925-.027a.35.35 0 0 0-.344.29l-.218 1.31c-.11.66-.543 1.171-1.061 1.458a6 6 0 0 0-.199.115c-.507.306-1.167.426-1.795.191l-1.244-.466a.35.35 0 0 0-.424.152L4.065 8.95a.35.35 0 0 0 .08.444l1.027.845c.516.425.742 1.054.731 1.647a6 6 0 0 0 0 .23c.011.593-.215 1.222-.731 1.647l-1.027.845-.51-.618.51.618a.35.35 0 0 0-.08.444l1.325 2.296a.35.35 0 0 0 .424.152l1.244-.466c.628-.235 1.288-.115 1.795.191q.099.06.199.115c.518.287.95.797 1.06 1.458l.219 1.31a.35.35 0 0 0 .344.29h2.65a.35.35 0 0 0 .344-.29l.219-1.31c.11-.66.543-1.171 1.06-1.458a6 6 0 0 0 .199-.115c.508-.306 1.167-.426 1.795-.191l1.244.466c.16.06.339-.005.424-.152l1.325-2.296a.35.35 0 0 0-.08-.444l-1.026-.845c-.517-.425-.743-1.054-.732-1.647a6 6 0 0 0 0-.23c-.011-.593.215-1.222.732-1.647l1.026-.845a.35.35 0 0 0 .08-.444L18.61 6.653a.35.35 0 0 0-.424-.152l-1.244.466c-.628.235-1.287.115-1.795-.191a6 6 0 0 0-.199-.115c-.518-.287-.95-.797-1.06-1.458l-.219-1.31a.35.35 0 0 0-.343-.29zM12 9.735a2.265 2.265 0 1 0 0 4.53 2.265 2.265 0 0 0 0-4.53M8.132 12a3.868 3.868 0 1 1 7.735 0 3.868 3.868 0 0 1-7.735 0" clip-rule="evenodd"/></svg></span><span data-home-label="preferences">Preferences</span></a><a class="searchApp" href="https://luxxle.com/luxmaps"><span class="searchAppIcon searchAppIcon--maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.296 7.252a3.068 3.068 0 1 0 0 6.136 3.068 3.068 0 0 0 0-6.136m-1.478 3.068a1.477 1.477 0 1 1 2.955 0 1.477 1.477 0 0 1-2.955 0" clip-rule="evenodd"/><path fill="currentColor" fill-rule="evenodd" d="M12.296 2C7.685 2 4 5.859 4 10.553c0 2.403 1.406 5.233 3.002 7.392.811 1.099 1.711 2.08 2.582 2.795.435.358.88.664 1.317.883.428.216.905.377 1.389.377.972 0 1.965-.563 2.821-1.255.892-.72 1.788-1.706 2.585-2.807 1.57-2.17 2.895-4.995 2.895-7.385C20.59 5.859 16.906 2 12.296 2m-6.478 8.553c0-3.75 2.93-6.735 6.478-6.735s6.477 2.986 6.477 6.735c0 1.831-1.073 4.276-2.55 6.32-.727 1.004-1.517 1.862-2.254 2.458-.774.625-1.353.85-1.68.85-.093 0-.28-.035-.571-.182a5.5 5.5 0 0 1-.979-.663c-.73-.6-1.53-1.463-2.275-2.471-1.517-2.054-2.646-4.494-2.646-6.312" clip-rule="evenodd"/></svg></span><span data-home-label="maps">Maps</span></a><a class="searchApp" href="https://luxxle.com/travel/"><span class="searchAppIcon searchAppIcon--travel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.333 21.167H3.667C2.747 21.167 2 20.419 2 19.5V7c0-.92.748-1.667 1.667-1.667h4.166V4.5c0-1.378 1.122-2.5 2.5-2.5h3.334c1.378 0 2.5 1.122 2.5 2.5v.833h4.166A1.67 1.67 0 0 1 22 7v12.5c0 .92-.748 1.667-1.667 1.667M3.667 19.5H20.33l.002-6.667H14.5c0 1.379-1.122 2.5-2.5 2.5-.66 0-1.286-.26-1.762-.733a2.48 2.48 0 0 1-.738-1.767H3.667zm7.5-6.667a.843.843 0 0 0 .833.833c.46 0 .833-.373.833-.833v-1.666a.846.846 0 0 0-.833-.833.834.834 0 0 0-.833.833zM14.5 4.5a.834.834 0 0 0-.833-.833h-3.334A.834.834 0 0 0 9.5 4.5v.833h5zM3.667 7v4.167H9.5c0-1.379 1.122-2.5 2.5-2.5.66 0 1.286.26 1.762.733.477.477.738 1.104.738 1.767h5.833V7z" clip-rule="evenodd"/></svg></span><span data-home-label="travel">Travel</span></a><a class="searchApp" href="https://luxxle.com/news"><span class="searchAppIcon searchAppIcon--news"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.857 2A2.857 2.857 0 0 0 2 4.857v14.286A2.857 2.857 0 0 0 4.857 22h14.285A2.857 2.857 0 0 0 22 19.143V8.939a2.857 2.857 0 0 0-2.857-2.857h-1.225V4.857A2.857 2.857 0 0 0 15.061 2zm13.061 5.714v11.604c0 .325.13.636.36.866l.183.183h.682c.676 0 1.224-.548 1.224-1.224V8.939c0-.676-.548-1.225-1.224-1.225zM3.633 4.857c0-.676.548-1.224 1.224-1.224h10.204c.677 0 1.225.548 1.225 1.224v14.46c0 .364.069.72.2 1.05H4.856a1.224 1.224 0 0 1-1.224-1.224zm2.449 2.857a.816.816 0 1 1 1.632 0 .816.816 0 0 1-1.632 0m6.939.817a.816.816 0 0 0 0-1.633H10.18a.816.816 0 0 0 0 1.633zM13.837 12c0 .45-.366.816-.816.816H6.898a.816.816 0 0 1 0-1.632h6.123c.45 0 .816.365.816.816m-.816 4.898a.816.816 0 1 0 0-1.633H6.898a.816.816 0 0 0 0 1.633z" clip-rule="evenodd"/></svg></span><span data-home-label="news">News</span></a><a class="searchApp" href="https://luxxle.com/finance"><span class="searchAppIcon searchAppIcon--finance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.167 17.333H2.833A.833.833 0 0 1 2 16.5V4.833a.833.833 0 1 1 1.667 0v10.834h17.5a.833.833 0 1 1 0 1.666m-2.417-7.5A.833.833 0 0 1 17.917 9v-.76l-4.542 3.893a.83.83 0 0 1-1.13-.044l-1.973-1.972-3.584 2.867a.834.834 0 0 1-1.042-1.302L9.813 8.35a.833.833 0 0 1 1.11.062l1.954 1.954 3.537-3.032h-.164a.833.833 0 1 1 0-1.666h2.5c.37 0 .62.244.708.575.005.014.004.028.007.042.016.07.035.14.035.216V9c0 .46-.29.833-.75.833" clip-rule="evenodd"/></svg></span><span data-home-label="finance">Finance</span></a><a class="searchApp" href="https://luxxle.com/luximages"><span class="searchAppIcon searchAppIcon--images"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.538 3.7a2.8 2.8 0 0 0-2.8 2.8v11a2.8 2.8 0 0 0 2.8 2.8h14.4a2.8 2.8 0 0 0 2.8-2.8v-11a2.8 2.8 0 0 0-2.8-2.8zm-1.2 2.8a1.2 1.2 0 0 1 1.2-1.2h14.4a1.2 1.2 0 0 1 1.2 1.2v6.453l-.86-.859a2.8 2.8 0 0 0-3.96 0l-1.087 1.088-3.208-3.208a2.8 2.8 0 0 0-3.96 0l-3.725 3.725zm12.024 7.813 1.133 1.133a.8.8 0 1 1-1.132 1.132l-5.472-5.473a1.2 1.2 0 0 0-1.697 0l-4.856 4.857V17.5a1.2 1.2 0 0 0 1.2 1.2h14.4a1.2 1.2 0 0 0 1.2-1.2v-2.284l-1.99-1.99a1.2 1.2 0 0 0-1.698 0zM13.075 8.25a1.175 1.175 0 1 1 2.35 0 1.175 1.175 0 0 1-2.35 0" clip-rule="evenodd"/></svg></span><span data-home-label="images">Images</span></a><a class="searchApp" href="https://luxxle.com/luxvideos"><span class="searchAppIcon searchAppIcon--videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.193 4.937a2.8 2.8 0 0 1 2.79 2.582l2.05-1.832c1.16-1.035 3-.212 3 1.343v9.94c0 1.555-1.84 2.378-3 1.342l-2.05-1.833a2.8 2.8 0 0 1-2.79 2.583H4.806a2.8 2.8 0 0 1-2.8-2.8V7.738a2.8 2.8 0 0 1 2.8-2.8zm-9.387 1.6a1.2 1.2 0 0 0-1.2 1.2v8.526a1.2 1.2 0 0 0 1.2 1.2h9.387a1.2 1.2 0 0 0 1.2-1.2v-1.559a.8.8 0 0 1 .201-.535.8.8 0 0 1 .58-.265h.02a.82.82 0 0 1 .53.2L20.1 17.12a.2.2 0 0 0 .334-.15V7.03a.2.2 0 0 0-.334-.15l-3.375 3.015a.8.8 0 0 1-1.13-.063.8.8 0 0 1-.2-.55V7.736a1.2 1.2 0 0 0-1.2-1.2z"/></svg></span><span data-home-label="videos">Videos</span></a><a class="searchApp" href="https://luxxle.com/interests"><span class="searchAppIcon searchAppIcon--saves"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 2.05a2.8 2.8 0 0 1 2.8 2.8v15.232c0 1.457-1.64 2.31-2.833 1.474l-4.352-3.052a.2.2 0 0 0-.23 0l-4.351 3.052c-1.193.836-2.834-.017-2.834-1.474V4.85a2.8 2.8 0 0 1 2.8-2.8z"/></svg></span><span data-home-label="searchNavSaves">Saves</span></a><a class="searchApp" href="https://luxxle.com/luxbooks"><span class="searchAppIcon searchAppIcon--books"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.167 20.5h-6.67a1.67 1.67 0 0 0-1.669 1.667.833.833 0 1 1-1.668 0A1.67 1.67 0 0 0 9.492 20.5H2.834A.833.833 0 0 1 2 19.667V3.833c0-.46.373-.833.834-.833H9.55c.976 0 1.844.438 2.446 1.116A3.26 3.26 0 0 1 14.44 3l.011.002.012-.002h6.703c.46 0 .833.373.833.833v15.834c0 .46-.373.833-.833.833M11.16 6.277c0-.888-.722-1.61-1.611-1.61l-.006-.001H3.667v14.167h5.87c.016 0 .03.009.045.01.576.015 1.11.181 1.578.454zm9.172-1.61h-5.868l-.012-.002-.011.002c-.89 0-1.613.722-1.613 1.61v13.02a3.3 3.3 0 0 1 1.602-.457c.011 0 .021-.007.034-.007h5.868zm-6.67 10c0-.461.373-.834.834-.834h4.169a.833.833 0 1 1 0 1.667h-4.169a.833.833 0 0 1-.834-.833m5.003-2.5h-4.169a.834.834 0 1 1 0-1.667h4.169a.833.833 0 1 1 0 1.667m0-3.334h-4.169a.833.833 0 1 1 0-1.666h4.169a.833.833 0 1 1 0 1.666M5.325 15.5a.833.833 0 1 1 0-1.667h4.168a.833.833 0 1 1 0 1.667zm4.168-3.333H5.324a.834.834 0 1 1 0-1.667h4.169a.833.833 0 1 1 0 1.667m0-3.334H5.324a.833.833 0 1 1 0-1.666h4.169a.833.833 0 1 1 0 1.666" clip-rule="evenodd"/></svg></span><span data-home-label="books">Books</span></a><a class="searchApp" href="https://luxxle.com/lenses"><span class="searchAppIcon searchAppIcon--lenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.475 8.91a1.184 1.184 0 0 0 0 1.78l5.749 5.042c.444.39 1.108.39 1.552 0l5.75-5.043a1.184 1.184 0 0 0 0-1.778l-5.75-5.043a1.18 1.18 0 0 0-1.552 0zm-1.036 2.965a2.762 2.762 0 0 1 0-4.15l5.75-5.043a2.746 2.746 0 0 1 3.623 0l5.749 5.043a2.762 2.762 0 0 1 0 4.15l-5.75 5.043a2.746 2.746 0 0 1-3.623 0z" clip-rule="evenodd"/><path fill="currentColor" fill-rule="evenodd" d="M3.762 14.759a.785.785 0 0 1 1.108-.086l6.363 5.467c.441.38 1.093.38 1.534 0l6.363-5.467a.785.785 0 0 1 1.108.085.79.79 0 0 1-.085 1.111l-6.363 5.467a2.746 2.746 0 0 1-3.58 0L3.847 15.87a.79.79 0 0 1-.085-1.11" clip-rule="evenodd"/></svg></span><span data-home-label="lenses">Lenses</span></a><a class="searchApp" href="https://luxxle.com/browser"><span class="searchAppIcon searchAppIcon--browser"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 2.8a2 2 0 0 1 2 2v14.4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2zM3.6 7.6v11.6c0 .221.18.4.4.4h16a.4.4 0 0 0 .4-.4V7.6zM4 4.4a.4.4 0 0 0-.4.4V6h16.8V4.8a.4.4 0 0 0-.4-.4z"/></svg></span><span>Browser</span></a><a class="searchApp" href="https://luxxle.com/downloads"><span class="searchAppIcon searchAppIcon--applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.169 22h-7.48a.833.833 0 0 1-.832-.833V12c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833v9.167c0 .46-.372.833-.831.833m-.831-9.167H14.52v7.5h5.818zm.83-3.333h-7.48a.833.833 0 0 1-.831-.833V2.833c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833v5.834c0 .46-.372.833-.831.833m-.83-5.833H14.52v4.166h5.818zM10.312 22h-7.48A.833.833 0 0 1 2 21.167v-5.834c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833v5.834c0 .46-.372.833-.831.833m-.831-5.833H3.663v4.166h5.818zm.83-3.334h-7.48A.833.833 0 0 1 2 12V2.833c0-.46.372-.833.831-.833h7.48c.46 0 .832.373.832.833V12c0 .46-.372.833-.831.833m-.83-9.166H3.663v7.5h5.818z" clip-rule="evenodd"/></svg></span><span data-home-label="apps">Apps</span></a></nav><footer aria-label="About Luxxle"><div class="searchNavigationFooterRow"><a href="https://luxxle.com/about" data-home-label="about">About</a><a href="https://luxxle.com/faq" data-home-label="faq">FAQ</a><a href="https://luxxle.com/downloads" data-home-label="downloads">Downloads</a><a href="https://luxxle.com/luxcontact" data-home-label="contact">Contact</a></div><div class="searchNavigationFooterRow"><a href="https://luxxle.com/privacy" data-home-label="privacy">Privacy</a><a href="https://luxxle.com/terms" data-home-label="terms">Terms</a><a href="https://luxxle.com/ranking" data-home-label="ranking">Ranking</a></div></footer></dialog><dialog class="searchNavigationPanel searchAccountPanel" id="searchAccountPanel" aria-labelledby="searchAccountHeading"><header><h2 id="searchAccountHeading" data-home-label="account">Account</h2><button type="button" class="searchNavigationIconButton" data-search-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10m4.417-2.947c-.005-.027-.02-.05-.023-.08-.151-2.007-2.122-3.64-4.394-3.64-2.218 0-4.187 1.675-4.394 3.734A8.27 8.27 0 0 0 12 20.334a8.27 8.27 0 0 0 4.417-1.28m-1.899-8.72c0-1.378-1.12-2.5-2.499-2.5s-2.5 1.122-2.5 2.5c0 1.38 1.121 2.5 2.5 2.5s2.5-1.12 2.5-2.5M12 3.667c-4.595 0-8.333 3.738-8.333 8.333a8.3 8.3 0 0 0 2.481 5.924c.549-1.824 2.066-3.3 3.935-3.924-1.32-.7-2.231-2.072-2.231-3.667a4.17 4.17 0 0 1 4.167-4.166 4.17 4.17 0 0 1 4.166 4.166c0 1.588-.902 2.954-2.212 3.658 1.916.61 3.411 2.068 3.91 3.906A8.3 8.3 0 0 0 20.333 12c0-4.595-3.738-8.333-8.333-8.333" clip-rule="evenodd"/></svg></button></header><div class="searchAccountIdentity"><span class="searchAccountPortrait" data-avatar=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.95a5.306 5.306 0 0 0-5.3 5.3 5.3 5.3 0 0 0 3.04 4.79c-3.026.92-5.29 3.617-5.29 6.71v.5a.8.8 0 0 0 .8.8h13.5a.8.8 0 0 0 .8-.8v-.5c0-3.093-2.264-5.79-5.29-6.71a5.3 5.3 0 0 0 3.04-4.79c0-2.923-2.377-5.3-5.3-5.3m-3.7 5.3c0-2.04 1.66-3.7 3.7-3.7s3.7 1.66 3.7 3.7-1.66 3.7-3.7 3.7-3.7-1.66-3.7-3.7M12 14.3c3.119 0 5.764 2.333 5.94 5.15H6.06c.176-2.817 2.82-5.15 5.94-5.15" clip-rule="evenodd"/></svg></span><h3 id="homeAccountName">Sign In</h3><a class="searchAccountSignIn" href="https://luxxle.com/login?redirect=%2F" data-home-label="signIn">Sign In</a><p hidden="" id="homeAccountEmail"></p></div><a class="searchAccountSettings" style="font-weight:500" href="https://accounts.luxxle.com/user" data-account-only="" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.25 8.25c0-2.923 2.377-5.3 5.3-5.3s5.3 2.377 5.3 5.3a5.3 5.3 0 0 1-3.04 4.79c3.026.92 5.29 3.617 5.29 6.71v.5a.8.8 0 0 1-.8.8H2.8a.8.8 0 0 1-.8-.8v-.5c0-3.093 2.264-5.79 5.29-6.71a5.3 5.3 0 0 1-3.04-4.79m5.3-3.7c-2.04 0-3.7 1.66-3.7 3.7s1.66 3.7 3.7 3.7 3.7-1.66 3.7-3.7-1.66-3.7-3.7-3.7m5.94 14.9c-.176-2.817-2.821-5.15-5.94-5.15s-5.764 2.333-5.94 5.15zm-.24-7.317a.8.8 0 0 1 .55-.33 2.965 2.965 0 0 0 2.53-2.93c0-1.249-.777-2.32-1.873-2.754a.87.87 0 0 1-.516-.514c-.187-.568.252-1.242.82-1.059a4.55 4.55 0 0 1 3.154 4.327 4.54 4.54 0 0 1-2.338 3.969c2.425.86 4.214 3.077 4.214 5.62v.418a.79.79 0 0 1-.792.792H19.41c-.393 0-.71-.325-.75-.716-.045-.454.295-.869.752-.869h.777c-.164-1.68-1.416-3.137-3.098-3.744a2.95 2.95 0 0 1-1.046-.628 9 9 0 0 0-.649-.566.76.76 0 0 1-.146-1.016" clip-rule="evenodd"/></svg><span>Manage your Luxxle Account</span></a><a class="searchAccountSettings searchAccountHistory" href="https://luxxle.com/search-history" data-account-only="" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2.77 11.23A.77.77 0 0 0 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10S17.523 2 12 2a9.97 9.97 0 0 0-6.304 2.236 2.608 2.608 0 1 0 1.16 1.045A8.461 8.461 0 1 1 3.539 12a.77.77 0 0 0-.77-.77m14.615.77h-4.052a1.55 1.55 0 0 0-.564-.563V8.154a.77.77 0 1 0-1.538 0v3.283a1.538 1.538 0 1 0 2.102 2.102h4.052a.77.77 0 0 0 0-1.539" clip-rule="evenodd"/></svg><span>Search history</span><small data-history-account-status aria-live="polite">—</small></a><a class="searchAccountSettings" style="font-weight:500" href="https://luxxle.com/preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.915 3.62 5.497 6.473a.23.23 0 0 0-.14.214v4.31c0 4.275 2.885 8.22 6.653 9.346 3.769-1.125 6.653-5.07 6.653-9.346v-4.31a.23.23 0 0 0-.14-.214L12.106 3.62a.23.23 0 0 0-.19 0m-.65-1.462a1.83 1.83 0 0 1 1.49 0l6.419 2.853a1.83 1.83 0 0 1 1.089 1.676v4.31c0 5.089-3.521 9.848-8.253 11.003-4.731-1.155-8.252-5.914-8.252-11.003v-4.31c0-.725.426-1.382 1.089-1.676zm1.057 12.831a.833.833 0 0 1-1.205.145l-2.984-2.502a.832.832 0 1 1 1.07-1.278l2.304 1.93 3.157-4.287a.833.833 0 1 1 1.342.989z" clip-rule="evenodd"/></svg><span>SafeSearch</span><small class="searchAccountPreferenceValue" style="margin-left:auto;min-width:44px;text-align:right;white-space:nowrap;color:var(--sn-muted);font-size:12px;font-weight:400">Moderate</small></a><a class="searchAccountSettings" style="font-weight:500" href="https://luxxle.com/preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.917 5.417a.64.64 0 0 0-.417.166c-.167.167-.333.167-.5.25-.25 0-.333.167-.5.334a.18.18 0 0 1-.167.166c0 .084-.083.084-.25.084-.25-.084-.25-.167-.25-.334v-.166c0-.167.084-.25.25-.334.084 0 .084-.083.167-.083 0-.083.083-.083 0-.167-.167-.083-.167-.25-.25-.333q0-.125-.25-.25c0-.083.083-.083.083-.083s0-.084-.083-.084a.76.76 0 0 1 .583-.25c.5 0 .917-.083 1.417-.25C12 4 12.333 4 12.667 4c.083 0 .166 0 .25.083.083 0 .25.084.333.084-.083 0-.083 0-.167.083-.083 0-.166.083-.25.083s-.083.084-.083.167 0 .083-.083.167q-.25.25-.5.25h-.084c.084.083.167.166.25.166-.166.084-.25 0-.333-.083 0 .083-.083.083-.083.167h.25s0 .083-.084.083c.084.083-.083.167-.166.167m-3 .333c-.084-.083-.167-.167-.167-.25-.083 0-.167-.083-.25-.167 0 0-.083-.083-.167 0h-.166c-.084-.083-.167-.083-.334 0 0 0-.083 0-.166.084l.083-.084c-.167-.083-.333 0-.417.167 0 .083-.083.083 0 .083.167 0 .417.084.584 0 .166-.083.25 0 .333.167 0 .083.083.167.083.25h-.25c-.083 0-.166.083-.25.167.167 0 .167.083.25.083.084.083.25.083.334 0l-.084-.083h.084c.083.083.166 0 .166-.084v-.166h.25c.084 0 .167 0 .167-.084 0-.083-.083-.083-.083-.083m4.666 1.667c.167 0 .334-.084.5-.084a.18.18 0 0 0 .167-.166c-.083-.084-.167-.084-.25-.167h-.083c-.167 0-.25.083-.25.167.083 0 .083 0 .166.083-.166.083-.25.083-.25.167m-4.916.333c-.084 0-.167-.083-.084-.167-.166 0-.333.167-.416.334.083 0 .166.083.25.083s.166-.083.25-.083c0 0 .083 0 .083-.084zm4.416-.5c.167 0 .417-.167.417-.417-.25 0-.417.167-.417.417m-7.5 4c0 .167-.166.083-.166.167.25.083.416 0 .666-.084-.166-.083-.333-.083-.5-.083m1.5-5.083c-.083-.084-.25 0-.25.166h.417c0-.166-.083-.166-.167-.166M4.417 11c.25.083.416.083.666.167A.65.65 0 0 0 4.417 11M7 5.5c.167-.083.25-.083.417-.167-.167-.083-.334 0-.417.167m-2.417 7c-.083 0-.166-.083-.25-.083s-.083-.084-.166-.084c0 .167.166.25.416.167m4.584-8c-.084.083-.25.083-.334.167.084 0 .25 0 .334-.167M7.083 6c.167 0 .25-.083.417-.167A.64.64 0 0 0 7.083 6m.5.167c.084 0 .167 0 .25-.084-.166 0-.166 0-.25.084M9.167 4.5s0-.083 0 0h-.334zm4.583 2.167c-.083.083-.083.083.083.166 0-.083-.083-.083-.083-.166M22 12c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2s10 4.5 10 10m-2.583 3.667c.583-1.084.833-2.334.833-3.667v-.667l-.083.084-.084.083c-.166 0-.25.083-.333.25l-.083.083c-.25.084-.417.167-.667.25-.167.084-.25 0-.25-.166a.64.64 0 0 0-.167-.417l-.166-.167c-.084-.083-.084-.166-.167-.25 0-.166-.083-.25-.167-.333-.166-.167-.333-.333-.333-.583 0 0 0 .083-.083.166-.084-.083-.084-.166-.167-.166l.25.5c.083.166.167.25.25.416 0 0 .083.084 0 .084 0 .166.083.25.167.333a.26.26 0 0 1 .083.167c0 .083.083.166.167.25.166.083.333.25.416.5 0 .083.167.166.25.166.167 0 .25-.083.417-.166.083 0 .083 0 .167-.084-.084.5-.167.917-.584 1.167-.25.167-.416.333-.583.583-.25.25-.333.584-.167.917.084.167.084.333.084.5a.46.46 0 0 1-.25.417 1.2 1.2 0 0 0-.334.25c-.166.166-.166.25-.083.416.083.084 0 .25-.167.334H17.5c-.083.083-.167.083-.083.25v.166c-.167.167-.334.417-.5.584-.084.083-.167.083-.25.166-.167 0-.417 0-.584.084-.083 0-.166 0-.166-.167 0-.083 0-.167-.084-.25-.083-.083-.083-.167-.166-.25-.084-.083-.167-.167-.084-.333 0-.167 0-.334-.083-.5-.167-.417-.167-.5-.25-.667a.92.92 0 0 1 0-.667c0-.083.083-.083.083-.166.084-.084.084-.167 0-.334-.083-.166-.166-.333-.166-.5a.46.46 0 0 0-.25-.416c-.084-.084-.167-.25-.084-.334 0-.083.084-.166.084-.25.083-.25-.084-.416-.334-.416H14.5s-.083 0-.083-.084c-.084-.166-.167-.25-.417-.166-.083.083-.25.083-.333.166H13.5c-.167-.083-.25 0-.333 0a.253.253 0 0 1-.334 0c-.25-.083-.416-.25-.583-.583-.083-.167-.083-.25-.25-.333-.083 0-.083-.084-.083-.084.083-.083.083-.083.083-.166-.083-.084-.083-.084 0-.167l.083-.083q.126-.126 0-.25c0-.084 0-.084-.083-.167-.083-.167 0-.25 0-.333.167-.167.25-.334.417-.584.083-.083.166-.166.25-.166.083.083.166-.084.166-.25 0-.084 0-.167.084-.25l.25-.25c.083-.084.083-.084.166 0 .084 0 .167.083.25.083.084 0 .167-.083.25-.083.084-.084.25-.084.334-.167h.666c.167 0 .167 0 .084.167-.084.25 0 .25.25.333h.166c.084 0 .167.083.25.167l.084.083c.083 0 .083 0 .166.083.167 0 .167 0 .167-.166.083-.084.167-.167.25-.167s.167.083.25.083.167.084.25.084h.75a.18.18 0 0 0 .167-.167c0-.167.083-.25.083-.417s0-.166-.167-.083c-.083 0-.166.083-.25 0s-.166-.083-.333 0-.25 0-.25-.167c0-.083-.083-.166-.083-.25.166-.083.416-.166.583-.25h.083c.167 0 .334.084.417.084H18c.083 0 .167-.167.083-.25 0 0-.083-.084-.166-.084-.084 0-.167-.083-.25-.083-.084 0-.084-.083-.084-.167.25.084.25 0 .25-.083-.083.083-.25.083-.333.167.083.083.083.083.167.083-.084 0-.167.083-.167.083-.083 0-.083 0-.167-.083 0-.167-.166-.167-.25-.083-.083.083-.166.166-.166.25a.253.253 0 0 0 0 .333c-.167.083-.417 0-.584.167 0 .083.084.166.084.25s0 .166-.084.166c-.083 0-.083-.083-.166-.083v-.167h-.084a.18.18 0 0 1-.166-.166c0-.167-.084-.334-.334-.334-.083-.083-.25-.083-.333-.25 0-.083-.083 0-.083 0 .083 0 .083.084.166.084l.334.333c.083.083 0 .167-.084.25-.083.083-.333 0-.333-.083-.083-.084 0-.167.083-.25-.083-.084-.25-.167-.333-.25h-.083c-.167.083-.334.083-.5.083l-.084.083c0 .084 0 .084-.083.167-.083 0-.167.083-.167.083-.166.084-.166.084-.166.167v.167c-.084.083-.167.083-.25.166h-.5c-.25 0-.25-.083-.167-.333 0-.167.083-.25.083-.417 0 0 0-.083.084-.083h.166c.084 0 .25.083.334.083q.25 0 .25-.25c0-.166-.084-.333-.334-.416.084 0 .167-.084.25-.084a.64.64 0 0 0 .417-.166l.25-.25c.083-.084.167-.167.333-.167.084 0 .084 0 .084-.083 0-.084 0-.084-.084-.167 0-.083 0-.167.167-.167.083 0 .167.084.083.167v.083s0 .084.084.084c.083 0 .25 0 .333.083h.083c.084 0 .167-.083.334-.083q.25 0 .25-.25c0-.084 0-.084.083-.084h.167V6.5s0-.083-.084-.083c.084 0 .167 0 .25-.084.084 0 .167-.083.25-.083h-.5c-.083 0-.166 0-.25-.083-.083-.084 0-.167.084-.25v-.334h-.084c-.083 0-.083.084-.083.084-.083.083-.167.166-.25.166s-.083.084-.083.167l.083.083c.083.084.083.167 0 .167s-.083.083-.167.167c0 .083-.083.083-.083.166 0 .084-.083.084-.167.084-.083 0-.083-.084-.166-.167-.084-.25-.084-.25-.25-.083-.084 0-.167.083-.25 0-.167-.167-.084-.334.083-.417.25-.167.5-.333.75-.583.333-.334.75-.417 1.167-.334h.083c-.083-.083-.167-.083-.167-.166-.25-.167-.5-.25-.75-.417h-.166c-.167.167-.334.167-.417 0 0-.083-.083-.083-.083-.083s-.084 0-.084-.084c0-.083-.083-.083-.083-.083a8.8 8.8 0 0 0-2-.5c-1.25-.167-2.417 0-3.583.333-.334.084-.667.25-.917.334-.083.083-.167.083-.25.166v.084c-.083 0-.167.083-.25.083h-.167c-.333.25-.666.417-1 .75 0 0-.083 0-.083.083 0 0-.083.084-.167.084L6.25 6c.167 0 .333 0 .417-.167.083 0 .083-.083 0-.083v-.083c.25-.084.25-.084.333-.084 0 .084-.083.167 0 .167 0 0 .083 0 .167.083A.18.18 0 0 0 7 6c0 .083-.083.083-.167.167h-.166c.083.083.083.166 0 .166-.084 0-.167 0-.25.084 0 0-.084 0-.084.083s-.083.083-.166.167c-.084-.084-.25 0-.334.083a.18.18 0 0 0-.166.167q-.126.124 0 .25c.083 0 .083.083.166.083.167 0 .334.083.417.083v.25s0 .084.083.084H6.5s.083-.084.083-.167q.126-.25.25-.25c.084 0 .167-.083.25-.167 0 0 .084-.083.084-.166 0-.084 0-.167.083-.167.083-.083.083-.167.167-.167 0-.25.166-.25.416-.166.167.083.167.166.084.25 0 .083 0 .083.083.083s.167 0 .167-.083c.083-.084.166-.084.25-.167 0 .25.083.5.083.667h.167s.083 0 .083.083v.083l-.083.084c-.25.083-.5.25-.75.25-.167 0-.417.083-.584.166-.083 0-.166.084-.25.084V8c.084 0 .167-.083.25-.083.084-.084.167-.084.25-.084 0 .084-.083.167-.083.25.083.167.25.084.333.084a.9.9 0 0 1-.583.25c.083-.084.167-.084.25-.167-.25 0-.5.083-.667.25l-.083.083a.18.18 0 0 1-.167.167c-.333.083-.5.25-.666.417 0 0-.084 0-.084-.084v.167c0 .083-.083.25-.166.25-.167.167-.25.167-.334.25-.083.083-.25.083-.333.167-.083.083-.083.25-.167.25q-.124.124-.25 0c-.083 0-.166-.084-.166-.084-.084 0-.167 0-.25.084-.084.083-.167.083-.334.083-.083.333-.083.583-.166.917.083-.084.166-.084.333 0a4 4 0 0 0-.25.583h.417c.166 0 .166.083.166.167 0 .083-.083.166-.083.25v.166l-.083.084-.084-.084C4 12.25 4 12.167 4 12.083 3.833 12 3.75 12 3.667 12c0 2.25.916 4.333 2.416 5.833.167.167.417.334.584.5 0 0 0-.083-.084-.083-.25-.25-.25-.5-.333-.833 0-.417-.083-.917-.167-1.334-.083-.333-.25-.583-.583-.75-.167-.083-.25-.083-.25-.25 0-.083-.083-.083-.083-.166-.167-.25-.417-.584-.584-.834q-.125-.124 0-.25l.084-.083c-.084-.167-.084-.167 0-.333 0-.084.083-.084.083-.167.083-.083.083-.167.167-.25.083-.167.083-.25 0-.417V12.5c-.084 0-.167-.083-.25-.083.166 0 .25 0 .333.083.083-.167.5-.5.667-.5v.25c.166-.25.166-.25.416-.167.25.084.417.167.667.084h.083v.083l.25.25c.084.167.25.25.417.25h.25q.25 0 .25.25c0 .083 0 .25.083.333.084 0 .167 0 .25.167.25-.083.417 0 .417.167h.417c.166 0 .25.083.333.166.083.084.167.167.25.167.167.083.25.167.167.333-.084.167-.167.417-.334.584-.083.25-.083.333-.083.416v.417c0 .167-.083.333-.167.5-.083.083-.083.083-.25.083h-.166c-.084.084-.167.084-.334.167-.083 0-.083.083 0 .167.084.083 0 .166 0 .25s-.083.166-.083.166v.167c-.083.083-.083.167-.167.25-.083.167-.166.167-.333.083-.083 0-.083-.083-.167-.083l.084.083.166.167c.084.167 0 .25-.166.25H7.75c-.083 0-.083 0-.083.167v.166h-.084s-.083 0-.083-.083c0 .083.083.083.083.167.084.083.084.083 0 .166 0 .084-.083.084-.083.167v.083l.25.25c.917.584 2 .917 3.083 1.084.917.166 1.834.083 2.667-.084 1.5-.25 2.75-.916 3.917-1.916l.5-.5c.166-.167.333-.334.416-.5.167-.167.25-.334.334-.5-.167-.167-.167-.25-.084-.417 0-.083.084-.083.084-.167 0-.083.083-.25.083-.333 0-.167 0-.25.167-.25.166-.083.333-.167.416-.417.167.167.167.25.084.584M5.5 8.417s0 .083 0 0c-.083.083-.083.166-.083.166H5.5s.083 0 .083-.083c.084 0 .084-.083.167-.083l.083-.084H5.75c-.167 0-.167 0-.25-.166A.18.18 0 0 0 5.333 8c-.166 0-.333.167-.5.25h.5-.083c-.083.167-.25.25-.333.417v.166c.083 0 .083 0 .166-.083l.084-.083c.083-.084.083-.167.166-.167 0-.083.084-.167.167-.083M20 10.333c-.167.084-.333 0-.5-.166V10l-.083-.083h-.167v.166c.083.084.167.167.167.25.083.167.083.167.25.167 0 .167.083.167.25.083.083-.083.166-.083.25-.166l.083.083c0-.083 0-.167-.083-.25-.084.083-.084.083-.167.083m-.833-2.5h-.25c-.084 0-.084.084-.167.084q-.124.124 0 .25c.083.083.167.25.333.333q.126.125 0 .25c-.083.083-.083.167 0 .167.084.083.167.083.334.083.083 0 .166 0 .166-.083.084-.084 0-.167-.083-.25.083.083 0 .083-.083 0h.166s0-.084-.083-.084c0 0-.083 0-.083-.083-.084-.083-.167-.083-.25-.167 0 0-.084-.083 0-.166 0 0 .083-.084.166-.084h.084c-.167-.083-.167-.166-.25-.25M17.333 5.75h.084l-.25-.25c-.084-.083-.167-.083-.334-.083H17c-.083 0-.083-.084-.167-.084V5.5c0 .083.084.167.167.25.083 0 .167.083.333 0 .084.083 0 .083 0 0"/></svg><span data-home-label="language">Language</span><small class="searchAccountPreferenceValue" style="margin-left:auto;min-width:44px;text-align:right;white-space:nowrap;color:var(--sn-muted);font-size:12px;font-weight:400">English</small></a><a class="searchAccountSettings" style="font-weight:500" href="https://luxxle.com/preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8.75 3.63C8.907 2.69 9.72 2 10.675 2h2.65c.955 0 1.769.69 1.925 1.63l.219 1.31c.017.104.095.23.256.319q.127.07.25.145c.157.095.306.1.405.062L17.624 5a1.95 1.95 0 0 1 2.374.852l1.325 2.296a1.95 1.95 0 0 1-.45 2.482l-1.026.845c-.081.067-.151.198-.148.38a8 8 0 0 1 0 .29c-.003.182.067.313.148.38l1.027.845c.736.606.926 1.656.45 2.482l-1.326 2.296a1.95 1.95 0 0 1-2.375.852l-1.243-.466c-.099-.037-.248-.033-.405.062q-.123.075-.25.145c-.16.089-.24.215-.256.32l-.219 1.309A1.95 1.95 0 0 1 13.326 22h-2.652c-.953 0-1.767-.69-1.924-1.63l-.218-1.31c-.018-.104-.096-.23-.256-.319a8 8 0 0 1-.251-.145c-.157-.095-.306-.1-.405-.062L6.377 19a1.95 1.95 0 0 1-2.375-.852l-1.325-2.296a1.95 1.95 0 0 1 .45-2.482l1.026-.845.51.619-.51-.619c.081-.067.151-.198.148-.38a8 8 0 0 1 0-.29c.003-.182-.067-.313-.148-.38l-1.027-.845a1.95 1.95 0 0 1-.45-2.482l1.326-2.296A1.95 1.95 0 0 1 6.377 5l1.243.466c.1.037.248.033.405-.062q.124-.075.25-.145c.161-.089.24-.215.257-.32zm1.925-.027a.35.35 0 0 0-.344.29l-.218 1.31c-.11.66-.543 1.171-1.061 1.458a6 6 0 0 0-.199.115c-.507.306-1.167.426-1.795.191l-1.244-.466a.35.35 0 0 0-.424.152L4.065 8.95a.35.35 0 0 0 .08.444l1.027.845c.516.425.742 1.054.731 1.647a6 6 0 0 0 0 .23c.011.593-.215 1.222-.731 1.647l-1.027.845-.51-.618.51.618a.35.35 0 0 0-.08.444l1.325 2.296a.35.35 0 0 0 .424.152l1.244-.466c.628-.235 1.288-.115 1.795.191q.099.06.199.115c.518.287.95.797 1.06 1.458l.219 1.31a.35.35 0 0 0 .344.29h2.65a.35.35 0 0 0 .344-.29l.219-1.31c.11-.66.543-1.171 1.06-1.458a6 6 0 0 0 .199-.115c.508-.306 1.167-.426 1.795-.191l1.244.466c.16.06.339-.005.424-.152l1.325-2.296a.35.35 0 0 0-.08-.444l-1.026-.845c-.517-.425-.743-1.054-.732-1.647a6 6 0 0 0 0-.23c-.011-.593.215-1.222.732-1.647l1.026-.845a.35.35 0 0 0 .08-.444L18.61 6.653a.35.35 0 0 0-.424-.152l-1.244.466c-.628.235-1.287.115-1.795-.191a6 6 0 0 0-.199-.115c-.518-.287-.95-.797-1.06-1.458l-.219-1.31a.35.35 0 0 0-.343-.29zM12 9.735a2.265 2.265 0 1 0 0 4.53 2.265 2.265 0 0 0 0-4.53M8.132 12a3.868 3.868 0 1 1 7.735 0 3.868 3.868 0 0 1-7.735 0" clip-rule="evenodd"/></svg>
+<span data-home-label="preferences">Preferences</span></a><a class="searchAccountSettings" style="font-weight:500" href="https://luxxle.com/luxcontact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10m0-18.333c-4.595 0-8.333 3.738-8.333 8.333S7.405 20.333 12 20.333s8.333-3.738 8.333-8.333S16.595 3.667 12 3.667m1.99 8.62c-1.207.977-1.162 2.06-1.16 2.105a.84.84 0 0 1-.832.887.826.826 0 0 1-.828-.752c-.007-.08-.152-1.978 1.772-3.536.535-.433.725-.813.725-1.448 0-.969-.748-1.757-1.667-1.757-.95 0-1.667.716-1.667 1.667a.833.833 0 1 1-1.666 0A3.3 3.3 0 0 1 12 6.12c1.838 0 3.333 1.535 3.333 3.423 0 1.145-.414 1.992-1.342 2.744m-1.853 3.868c.454.078.762.486.684.94l-.008.047a.834.834 0 0 1-1.642-.284c.078-.453.51-.782.966-.703" clip-rule="evenodd"/></svg><span>Help</span></a><a class="searchAccountSettings" href="https://luxxle.com/logout" data-account-only="" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16.299 12.833H4.833a.833.833 0 0 1 0-1.666H16.3l-5.656-5.221a.833.833 0 1 1 1.13-1.225l6.78 6.258a1.39 1.39 0 0 1 0 2.042l-6.78 6.258a.833.833 0 1 1-1.13-1.225z" clip-rule="evenodd"/></svg><span data-home-label="signOut">Sign Out</span></a><footer><a href="https://luxxle.com/privacy" data-home-label="privacy">Privacy</a><a href="https://luxxle.com/terms" data-home-label="terms">Terms</a></footer></dialog>                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div class="mainSection" id="mainSection">
+
+				<picture class="logoContainer">
+					<source media="(prefers-color-scheme: dark)" srcset="assets/images/LuxxleLogoSvgOptimizedffffff.svg">
+					<img src="assets/images/LuxxleLogoSvgOptimized252525.svg" alt="">
+				</picture>
+
+				<picture class="titleContainer">
+					<source media="(prefers-color-scheme: dark)" srcset="assets/images/LuxxleTitleSvgOptimizedffffff.svg">
+					<img src="assets/images/LuxxleTitleSvgOptimized252525.svg" alt="Luxxle">
+				</picture>
+
+				<div class="searchBarWrapper" id="searchBarWrapper"> 
+
+					<form id="searchForm" action="https://luxxle.com/luxsearch" method="GET" role="search">
+
+						<div class="searchBarIndex searchBoxInitial" id="searchBar">
+
+							<button class="hideFullscreenAutocompleteButton" id="hideFullscreenAutocompleteButton" aria-label="Close suggestions" type="button">
+                                <div class="hideFullscreenAutocompleteButtonIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6.701 11.167h11.466a.833.833 0 0 1 0 1.666H6.7l5.656 5.221a.833.833 0 0 1-1.13 1.225l-6.78-6.258a1.39 1.39 0 0 1 0-2.042l6.78-6.258a.833.833 0 1 1 1.13 1.225z" clip-rule="evenodd"/></svg></div>
+							</button>
+                            
+                            <div class="searchIconWrapper"><svg viewBox="0 0 24 24" aria-hidden="true" class="searchIcon"><path fill="currentColor" fill-rule="evenodd" d="M10.498 2a8.498 8.498 0 1 0 5.843 14.67l4.292 4.291a.8.8 0 1 0 1.131-1.13l-4.367-4.368A8.498 8.498 0 0 0 10.499 2M3.6 10.498a6.898 6.898 0 1 1 13.797 0 6.898 6.898 0 0 1-13.797 0" clip-rule="evenodd"/></svg><img class="luxxleLogo"></div>
+                        
+							<textarea class="searchBoxIndex" id="searchBox" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="autocompleteContainer" name="q" type="search" inputmode="search" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="" tabindex="0" rows="1" maxlength="2000" enterkeyhint="search" aria-label="Search" required></textarea>
+
+							<button class="deleteSearchBarContentsButton" id="deleteSearchBarContentsButton" aria-label="Clear" type="button">
+                                <div class="deleteSearchBarContentsButtonIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.287 5.287a.85.85 0 0 0 0 1.202L10.797 12l-5.51 5.511a.85.85 0 0 0 1.202 1.202L12 13.203l5.51 5.51a.85.85 0 0 0 1.202-1.203L13.202 12l5.51-5.51a.85.85 0 0 0-1.202-1.202L12 10.798 6.489 5.287a.85.85 0 0 0-1.202 0"/></svg><div>
+                            </button>
+
+							
+                            							
+							<button class="searchButtonIndex" type="submit" value="Search" aria-label="Search the web">
+                                <div class="searchButtonIndexIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.498 2a8.498 8.498 0 1 0 5.843 14.67l4.292 4.291a.8.8 0 1 0 1.131-1.13l-4.367-4.368A8.498 8.498 0 0 0 10.499 2M3.6 10.498a6.898 6.898 0 1 1 13.797 0 6.898 6.898 0 0 1-13.797 0" clip-rule="evenodd"/></svg></div>
+							</button>
+
+							<button class="luxChatButtonIndex" id="luxChatButtonIndex" type="button" aria-label="Send Message">
+                                <div class="luxChatButtonIndexIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.833 7.201v11.466a.833.833 0 0 1-1.666 0V7.2l-5.221 5.656a.833.833 0 1 1-1.225-1.13l6.258-6.78a1.39 1.39 0 0 1 2.042 0l6.258 6.78a.833.833 0 1 1-1.225 1.13z" clip-rule="evenodd"/></svg></div>
+							</button>
+
+						</div>
+
+						<div class="autocompleteContainer" id="autocompleteContainer" role="listbox" aria-label="Search suggestions"></div>
+					</form>
+				
+				</div>
+
+				<!-- Search/Chat Toggle Button -->
+				<div class="searchChatToggleWrapper" id="searchChatToggleWrapper">
+					<button class="toggleButton active" id="toggleSearchButton" type="button">
+						Search					</button>
+					<button class="toggleButton" id="toggleChatButton" type="button">
+                        LuxChat					</button>
+				</div>
+
+					
+
+				<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none"><symbol id="sites-icon-arrow-left" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M6.701 11.167h11.466a.833.833 0 0 1 0 1.666H6.7l5.656 5.221a.833.833 0 0 1-1.13 1.225l-6.78-6.258a1.39 1.39 0 0 1 0-2.042l6.78-6.258a.833.833 0 1 1 1.13 1.225z" clip-rule="evenodd"/></symbol><symbol id="sites-icon-star-outline" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.742 3.191c.465-1.119 2.05-1.119 2.516 0l2.07 4.978 5.374.43c1.208.098 1.698 1.605.777 2.394L17.385 14.5l1.251 5.244c.281 1.178-1.001 2.11-2.035 1.478L12 18.412l-4.6 2.81c-1.035.632-2.317-.3-2.036-1.479l1.25-5.243-4.093-3.507c-.92-.789-.431-2.296.777-2.393l5.374-.431zM12 4.333l-1.907 4.584c-.196.472-.64.794-1.149.835l-4.949.397 3.77 3.23c.389.332.558.854.44 1.35l-1.152 4.83 4.237-2.588a1.36 1.36 0 0 1 1.42 0l4.237 2.588-1.152-4.83a1.36 1.36 0 0 1 .44-1.35l3.77-3.23-4.95-.397a1.36 1.36 0 0 1-1.148-.835z" clip-rule="evenodd"/></symbol><symbol id="sites-icon-contract" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.566 11.357a.8.8 0 0 0 .8-.8V5.12a.8.8 0 0 0-1.6 0v3.515l-5.4-5.4a.8.8 0 1 0-1.132 1.13l5.392 5.392H5.18a.8.8 0 0 0 0 1.6zm2.868 1.286a.8.8 0 0 0-.8.8v5.437a.8.8 0 1 0 1.6 0v-3.515l5.4 5.4a.8.8 0 0 0 1.132-1.13l-5.392-5.392h3.446a.8.8 0 0 0 0-1.6z" clip-rule="evenodd"/></symbol><symbol id="sites-icon-more-vertical" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"/></symbol><symbol id="sites-icon-eye-off" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.265 20.922a.83.83 0 0 1-1.178 0 .83.83 0 0 1 0-1.178l2.567-2.568C2.93 15.426 2 13.006 2 12c0-2.176 3.504-7.5 10-7.5 2.502 0 4.08.76 4.952 1.38l2.801-2.802a.833.833 0 1 1 1.179 1.178zM9.76 13.07l3.316-3.316A2.5 2.5 0 0 0 12 9.5 2.503 2.503 0 0 0 9.5 12c0 .375.1.736.26 1.07M12 6.167c-5.653 0-8.333 4.679-8.333 5.832 0 .372.595 2.443 3.202 3.961l1.699-1.697c-.059-.055-.127-.095-.17-.167A4.16 4.16 0 0 1 7.833 12 4.17 4.17 0 0 1 12 7.834c.824 0 1.617.252 2.294.702l1.452-1.452c-.688-.425-1.877-.917-3.746-.917m0 9.999a.833.833 0 0 1-.054-1.665 2.75 2.75 0 0 0 2.556-2.556.833.833 0 1 1 1.663.109 4.42 4.42 0 0 1-4.11 4.11zm-2.3 1.39a9.4 9.4 0 0 0 2.3.276c5.653 0 8.333-4.678 8.333-5.833 0-.348-.36-1.48-1.476-2.754a.833.833 0 1 1 1.254-1.098C21.258 9.457 22 10.97 22 12c0 2.177-3.504 7.5-10 7.5-.936 0-1.847-.11-2.707-.326a.834.834 0 1 1 .408-1.616" clip-rule="evenodd"/></symbol><symbol id="sites-icon-trash" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9 2a1 1 0 0 0-1 1v.578H4a.8.8 0 1 0 0 1.6h.65v14.196a2.6 2.6 0 0 0 2.6 2.6h9.5a2.6 2.6 0 0 0 2.6-2.6V5.178H20a.8.8 0 0 0 0-1.6h-4V3a1 1 0 0 0-1-1zM6.25 5.202v14.172a1 1 0 0 0 1 1h9.5a1 1 0 0 0 1-1V5.202zM10.8 8.59a.8.8 0 0 0-1.6 0v8.397a.8.8 0 0 0 1.6 0zm3.2-.8a.8.8 0 0 1 .8.8v8.397a.8.8 0 0 1-1.6 0V8.59a.8.8 0 0 1 .8-.8" clip-rule="evenodd"/></symbol><symbol id="sites-icon-history" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2.77 11.23A.77.77 0 0 0 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10S17.523 2 12 2a9.97 9.97 0 0 0-6.304 2.236 2.608 2.608 0 1 0 1.16 1.045A8.461 8.461 0 1 1 3.539 12a.77.77 0 0 0-.77-.77m14.615.77h-4.052a1.55 1.55 0 0 0-.564-.563V8.154a.77.77 0 1 0-1.538 0v3.283a1.538 1.538 0 1 0 2.102 2.102h4.052a.77.77 0 0 0 0-1.539" clip-rule="evenodd"/></symbol><symbol id="sites-icon-browser-add" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.538 5.839v12.323a2.3 2.3 0 0 0 2.3 2.3h12.324a2.3 2.3 0 0 0 2.3-2.3V5.839a2.3 2.3 0 0 0-2.3-2.3H5.839a2.3 2.3 0 0 0-2.3 2.3M2 5.839A3.837 3.837 0 0 1 5.839 2h12.323A3.837 3.837 0 0 1 22 5.839v12.323A3.837 3.837 0 0 1 18.162 22H5.839A3.837 3.837 0 0 1 2 18.162zM8.8 11.2h2.4V8.8a.8.8 0 0 1 1.6 0v2.4h2.4a.8.8 0 0 1 0 1.6h-2.4v2.4a.8.8 0 0 1-1.6 0v-2.4H8.8a.8.8 0 0 1 0-1.6" clip-rule="evenodd"/></symbol><symbol id="sites-icon-edit-pencil" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M20.651 8.98a2.8 2.8 0 0 0 0-3.96l-1.414-1.414a2.8 2.8 0 0 0-3.96 0L4.182 14.702a2.8 2.8 0 0 0-.81 1.733l-.242 2.74a1.8 1.8 0 0 0 1.952 1.952l2.74-.242a2.8 2.8 0 0 0 1.734-.81zm-1.13-2.829a1.2 1.2 0 0 1 0 1.698l-.915.914-3.112-3.111.915-.915a1.2 1.2 0 0 1 1.697 0zm-5.158.632 3.111 3.111-9.05 9.05a1.2 1.2 0 0 1-.742.347l-2.74.242a.2.2 0 0 1-.218-.217l.242-2.74a1.2 1.2 0 0 1 .347-.743z" clip-rule="evenodd"/></symbol><symbol id="sites-icon-close" viewBox="0 0 24 24"><path fill="currentColor" d="M5.287 5.287a.85.85 0 0 0 0 1.202L10.797 12l-5.51 5.511a.85.85 0 0 0 1.202 1.202L12 13.203l5.51 5.51a.85.85 0 0 0 1.202-1.203L13.202 12l5.51-5.51a.85.85 0 0 0-1.202-1.202L12 10.798 6.489 5.287a.85.85 0 0 0-1.202 0"/></symbol><symbol id="sites-icon-arrow-right" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M16.299 12.833H4.833a.833.833 0 0 1 0-1.666H16.3l-5.656-5.221a.833.833 0 1 1 1.13-1.225l6.78 6.258a1.39 1.39 0 0 1 0 2.042l-6.78 6.258a.833.833 0 1 1-1.13-1.225z" clip-rule="evenodd"/></symbol><symbol id="sites-icon-expand" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.8 4a.8.8 0 0 0-.8.8v5.437a.8.8 0 0 0 1.6 0V6.722l4.4 4.4a.8.8 0 1 0 1.132-1.13L6.74 5.6h3.446a.8.8 0 0 0 0-1.6zm14.4 16a.8.8 0 0 0 .8-.8v-5.437a.8.8 0 0 0-1.6 0v3.515l-4.4-4.4a.8.8 0 1 0-1.132 1.13L17.26 18.4h-3.446a.8.8 0 0 0 0 1.6z" clip-rule="evenodd"/></symbol></svg>
+                    <div class="topSitesWrapper show" id="topSitesWrapper" hidden></div>
+                    <div id="sitesPopup" popover="auto" role="menu" aria-label="Site options"></div>
+                    <dialog id="sitesDialog" aria-labelledby="sitesHeading">
+                        <header><h2 id="sitesHeading">Add favorite</h2><button type="button" id="sitesDone" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.287 5.287a.85.85 0 0 0 0 1.202L10.797 12l-5.51 5.511a.85.85 0 0 0 1.202 1.202L12 13.203l5.51 5.51a.85.85 0 0 0 1.202-1.203L13.202 12l5.51-5.51a.85.85 0 0 0-1.202-1.202L12 10.798 6.489 5.287a.85.85 0 0 0-1.202 0"/></svg></button></header>
+                        <form id="favoriteForm">
+                            <label>Name<input id="favoriteName" required maxlength="250" autocomplete="off" placeholder="Name your favorite"></label>
+                            <label>Address<input id="favoriteUrl" required maxlength="2048" inputmode="url" autocomplete="off" placeholder="https://example.com"></label>
+                            <p id="favoriteError" role="alert"></p>
+                            <div class="favoriteActions"><button type="button" id="editCancel">Cancel</button><button type="submit" id="favoriteSave" disabled>Add favorite</button></div>
+                        </form>
+                    </dialog>
+                    <div id="sitesStatus" role="status"></div>
+                <div class="aboutInformation" id="aboutInformation">
+                    <p class="aboutSnippet"><span id="firstword">Why Luxxle<br><br>⚖️ Unbiased Results<br>🔒 Superior Privacy<br>📉 Minimal Ads<br></span><br><span id='secondword'></span></p>				</div>
+
+                
+			</div>
+
+	   	</div>	
+
+				
+        <div class="floor" id="floor">
+
+			<style>
+
+    .floorInformation {
+        height: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        font-size: 14.107px;
+    }
+
+    .floorInformationBlock {
+        padding: 6.854px;
+    }
+
+    .floorInformationBlock a {
+        color: #ccc;
+    }
+
+    .floorInformationBlock a:hover {
+        color: #fff;
+    }
+
+    .floorInformationLeft {
+        color: #ccc;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 30%;
+        order: 1;
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: 22.82px;
+    }
+
+    .floorInformationMiddle {
+        color: #ccc;
+        align-items: center;
+        order: 2;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        font-size: 16px;
+        color: #fff;
+    }
+
+    .floorInformationRight {
+        color: #ccc;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        min-width: 10%;
+        order: 3;
+        margin-right: 22.82px;
+    }
+
+    @media screen and (max-width: 700px) {
+        .floorInformationMiddle {
+            display: none;
+        }
+    }
+
+    @media screen and (max-width: 645px) {
+        .floorInformation {
+            display: none;
+        }
+    }
+
+    @media screen and (max-width: 500px) {
+        .floorInformation {
+            display: none;
+        }
+    }
+
+    @media only screen and (min-device-width:320px) and (max-device-width:1023px) {
+        .floorInformation {
+            display: none;
+        }
+    }
+
+
+</style><div class='floorInformation'><div class='floorInformationLeft'><div class='floorInformationBlock'><a href='https://luxxle.com/about'>About</a></div><div class='floorInformationBlock'><a href='https://luxxle.com/faq'>FAQ</a></div></div><div class='floorInformationMiddle'><div class='floorInformationBlock'></div></div><div class='floorInformationRight'><div class='floorInformationBlock'><a href='https://luxxle.com/privacy'>Privacy</a></div><div class='floorInformationBlock'><a href='https://luxxle.com/terms'>Terms</a></div><div class='floorInformationBlock'><a href='https://luxxle.com/preferences'>Preferences</a></div></div></div>
+		</div>
+
+        <div class="space dailyBackground" id="space" aria-hidden="true">
+                    </div>
+
+    </div>
+
+	
+<script src="js/daily-homepage.js"></script>
+<script src="js/luxmechanics.js"></script>
+<script src="js/search-navigation.js"></script>
+</body></html>

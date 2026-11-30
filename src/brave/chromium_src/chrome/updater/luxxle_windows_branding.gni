@@ -1,0 +1,86 @@
+# Copyright (c) 2026 Luxxle LLC. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/chromium_src/chrome/updater/luxxle_browser_release_pin.gni")
+
+# Persist these identities across releases. UUIDv5 namespace:
+# https://luxxle.com/browser/windows/updater (5e757dd6-06e2-5cbb-9bb8-188c91642b2c).
+# Each GUID uses its GN variable name as the UUIDv5 name. Modern COM interfaces
+# retain upstream's product-name-based UUID generation.
+luxxle_windows_updater_branding = {
+  crx_pkhash = luxxle_browser_crx_pkhash
+  browser_name = "Luxxle"
+  updater_company_full_name = "Luxxle LLC"
+  updater_company_short_name = "Luxxle"
+  updater_company_short_name_lowercase = "luxxle"
+  updater_company_short_name_uppercase = "LUXXLE"
+  updater_copyright = "Copyright 2026 Luxxle LLC. All rights reserved."
+  updater_product_full_name = "LuxxleUpdater"
+  updater_product_full_name_dashed_lowercase = "luxxle-updater"
+  updater_product_full_display_name = "Luxxle Updater"
+  updater_metainstaller_name = "Luxxle Installer"
+  legacy_service_name_prefix = "luxxle"
+  crash_product_name = "LuxxleUpdater"
+  help_center_url = "https://luxxle.com/help"
+
+  # No remote diagnostics or installer-artwork service is commissioned for the
+  # Windows updater. Empty URLs do not inherit Brave/Google destinations.
+  crash_upload_url = ""
+  updater_event_logging_url = ""
+  app_logo_url = ""
+
+  updater_appid = "{BCBB18EB-D0AD-528E-882B-D71E9755D439}"
+  browser_appid = "{CCF75832-7AD9-559B-A164-420AA4E8E1A4}"
+  qualification_appid = "{8E8AF436-F9C0-5B38-B868-DE1A0D8ED92D}"
+  platform_experience_helper_appid = "{30C5BAB1-45C4-5A0E-BFD4-65CFF6C74007}"
+  legacy_google_update_appid = "{1EF0D3F9-5240-55E4-8D21-28EFC11C1026}"
+  prefs_access_mutex = "{54F47C7C-2F11-5280-86BC-9A2432CBED08}"
+  setup_mutex_prefix = "{787802A4-7DE9-5688-A230-6716B9FBBCFD}"
+
+  UpdaterLegacyLibGUID = "5A884D21-1353-5D26-897C-63F802B66315"
+  GoogleUpdate3WebUserClassGUID = "E4B12AF2-A748-5AFD-977A-1BEF285DBDC4"
+  GoogleUpdate3WebSystemClassGUID = "1ACA00B7-A0B5-5F3A-AC2C-019D8CE6CEFB"
+  GoogleUpdate3WebServiceClassGUID = "273BF5F2-0A5A-5E6F-ACAF-69D7A708DEF8"
+  PolicyStatusUserClassGUID = "8C69B201-CE37-5267-8848-1B7BFB292CF0"
+  PolicyStatusSystemClassGUID = "FECDFF3E-CE6D-5B73-892B-DEA50E2C74E9"
+  ProcessLauncherClassGUID = "8FE73F9A-E8B3-5E7E-B2DD-258DC765C291"
+  IAppVersionWebGUID = "31027E37-A16D-56AC-A459-8C45F22FB198"
+  IAppVersionWebUserGUID = "F1E544C6-55B9-54C4-AA76-B107744F7273"
+  IAppVersionWebSystemGUID = "68A3FA8E-BF84-5AE4-99E0-34A78F786A6F"
+  ICurrentStateGUID = "6C9B06B3-8724-585D-B0C0-357CD1E48BF3"
+  ICurrentStateUserGUID = "C8606B09-76D5-5F47-9032-1FB514B71A42"
+  ICurrentStateSystemGUID = "0B8B708B-253E-520B-814F-BA282C75C997"
+  IGoogleUpdate3WebGUID = "F598195F-4B24-50FC-BA9D-FA05E9CC372B"
+  IGoogleUpdate3WebUserGUID = "694C427C-523F-51EF-8513-7C07B2D185D9"
+  IGoogleUpdate3WebSystemGUID = "01B6EF85-23D0-52E9-B7AB-3CB77CA919C0"
+  IAppBundleWebGUID = "F4D7B5B6-B724-5B5C-96B8-AD0F459418C1"
+  IAppBundleWebUserGUID = "D7389762-F0C6-52ED-AE4D-BD6234B53273"
+  IAppBundleWebSystemGUID = "DE80C168-91A8-5C85-A44D-697778BBAEE4"
+  IAppWebGUID = "49B4E2B5-7C3E-5B10-B143-9BEF1EF2D97A"
+  IAppWebUserGUID = "443C505B-B699-5422-8473-D3EE6C85315F"
+  IAppWebSystemGUID = "CBACA522-C0EC-5F73-A374-32E3C659659E"
+  IAppCommandWebGUID = "9B1702A4-87DE-5963-9BA4-5C49B03BEB51"
+  IAppCommandWebUserGUID = "4529CC2B-9578-5116-B09E-CF568B413634"
+  IAppCommandWebSystemGUID = "3045FCFC-ED02-5905-B7AF-06017DF342DA"
+  IPolicyStatusGUID = "0FCB5812-8DE2-5CED-B929-A004DC510B67"
+  IPolicyStatusUserGUID = "38041363-68AD-56FF-98B6-FCBA639109A7"
+  IPolicyStatusSystemGUID = "930D2713-AC82-57E3-B1CC-B597D4836698"
+  IPolicyStatus2GUID = "FD6EAFF8-6843-5041-A1F3-D058BECB1613"
+  IPolicyStatus2UserGUID = "333E9C41-6A1A-5EBB-A9BE-699A93F7DF45"
+  IPolicyStatus2SystemGUID = "AA4E9B09-89AB-58AB-9662-112C58550A34"
+  IPolicyStatus3GUID = "5B375E4B-7636-5771-B970-C4E66422DB3B"
+  IPolicyStatus3UserGUID = "26A6A733-1B8F-508E-AB1E-36D8CE8A8B07"
+  IPolicyStatus3SystemGUID = "C8B55E58-BF7E-53AC-9CCE-F337C11AAD05"
+  IPolicyStatus4GUID = "67AB8F82-2937-5815-A8B7-EB4CDE5D9D76"
+  IPolicyStatus4UserGUID = "F722034C-4CD4-5E59-9F99-7CBF05CD503E"
+  IPolicyStatus4SystemGUID = "4B8C09EF-58A9-5D0E-8176-C537BC384BB2"
+  IPolicyStatusValueGUID = "B1FD650B-35A4-55A9-A960-7633226E7D72"
+  IPolicyStatusValueUserGUID = "EFEB8E5F-EEC6-5C0B-8561-498CD9DB0ACA"
+  IPolicyStatusValueSystemGUID = "57D5A58D-B9C5-526A-9859-05EF3E34CF58"
+  IProcessLauncherGUID = "537D80CB-E602-546C-A56A-5AE9AC4287DC"
+  IProcessLauncherSystemGUID = "38C67173-C8AB-5406-B439-83CA30FADA2C"
+  IProcessLauncher2GUID = "7EA1F33F-DBB3-5774-8D62-591AF6B4C024"
+  IProcessLauncher2SystemGUID = "E112C238-9E6E-5B3B-9DED-BF7BD2C4F7EA"
+}

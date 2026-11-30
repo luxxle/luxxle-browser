@@ -11,10 +11,10 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
-#include "base/version_info/version_info.h"
 #include "brave/browser/shell_integrations/buildflags/buildflags.h"
 #include "brave/browser/ui/webui/brave_settings_ui.h"
 #include "brave/browser/ui/webui/settings/brave_privacy_handler.h"
+#include "brave/browser/ui/webui/settings/luxxle_developer_source.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_account/features.h"
 #include "brave/components/brave_news/common/buildflags/buildflags.h"
@@ -116,8 +116,6 @@ constexpr char16_t kWebRTCLearnMoreURL[] =
 constexpr char16_t kLuxxleBuildInstructionsUrl[] =
     u"https://github.com/luxxle/luxxle-browser#build-from-source";
 constexpr char16_t kBraveLicenseUrl[] = u"https://mozilla.org/MPL/2.0/";
-constexpr char16_t kLuxxleReleaseTagPrefix[] =
-    u"https://github.com/luxxle/luxxle-browser/releases/tag/v";
 #if BUILDFLAG(ENABLE_CONTAINERS)
 constexpr char16_t kContainersLearnMoreURL[] =
     u"https://luxxle.com/help";
@@ -1364,8 +1362,7 @@ void BraveAddAboutStrings(content::WebUIDataSource* html_source,
   std::u16string license = l10n_util::GetStringFUTF16(
       IDS_BRAVE_VERSION_UI_LICENSE, kBraveLicenseUrl,
       chrome::kChromeUICreditsURL16, kLuxxleBuildInstructionsUrl,
-      kLuxxleReleaseTagPrefix +
-          base::UTF8ToUTF16(version_info::GetVersionNumber()));
+      kLuxxleDeveloperSourceUrl);
   html_source->AddString("aboutProductLicense", license);
 }
 

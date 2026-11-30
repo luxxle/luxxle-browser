@@ -1,0 +1,13 @@
+html {
+  --brave-toolbar-gradient: none;
+  --md-background-color: #f5f5f5;
+  --md-loading-message-color: #555555;
+  --md-toolbar-color: #0000ad;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --md-background-color: #191919;
+    --md-loading-message-color: #cccccc;
+  }
+}

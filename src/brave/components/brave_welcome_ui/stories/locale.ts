@@ -1,0 +1,45 @@
+// Copyright (c) 2022 The Brave Authors. All rights reserved.
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this file,
+// you can obtain one at https://mozilla.org/MPL/2.0/.
+
+import { provideStrings } from '$storybook/locale'
+
+provideStrings({
+  luxxleWelcomeStart: 'Get started',
+  braveWelcomeTitle: 'Welcome to Luxxle',
+  braveWelcomeDesc: 'Search with Luxxle. Ask LuxChat alongside any tab. Leave the ads behind.',
+  braveWelcomeImportSettingsTitle: 'Import Settings',
+  braveWelcomeImportSettingsDesc: 'Bring over bookmarks and other supported data. Available items depend on your browser.',
+  braveWelcomeSelectProfileLabel: 'Select profile to import',
+  braveWelcomeSelectProfileDesc: 'The browser you chose has multiple profiles. Select the profile(s) you\'d like to import.',
+  braveWelcomeImportButtonLabel: 'Import',
+  braveWelcomeImportProfilesButtonLabel: 'Import profiles',
+  braveWelcomeSkipButtonLabel: 'Skip',
+  braveWelcomeBackButtonLabel: 'Back',
+  braveWelcomeNextButtonLabel: 'Next',
+  braveWelcomeFinishButtonLabel: 'Finish',
+  braveWelcomeSetDefaultButtonLabel: 'Set Luxxle as default browser',
+  braveWelcomeSelectAllButtonLabel: 'Select All',
+  braveWelcomeHelpImproveBraveTitle: 'Help make Luxxle better.',
+  braveWelcomeStabilityDiagnosticsTitle: 'Stability & Diagnostics',
+  braveWelcomeSendReportsLabel: 'Send diagnostic reports if you experience a crash or freeze. $1Learn more.$1',
+  braveWelcomeSendInsightsLabel: 'Share private and anonymous product insights about what features are being used by Brave\'s users. $1Learn more.$1',
+  braveWelcomeSetupCompleteLabel: 'Setup complete',
+  braveWelcomeImportFailedTitle: 'Import needs attention',
+  braveWelcomeImportFailedDesc: "Luxxle couldn't finish importing every selected profile. You can choose a browser again or skip for now. Any data already imported will be kept.",
+  braveWelcomeImportRetryLabel: 'Choose browser again',
+  braveWelcomeChangeSettingsNote: ' Change these choices at any time in Luxxle at $1luxxle://settings/privacy$1.',
+  braveWelcomePrivacyPolicyNote: 'Read our full $1Privacy Policy$1',
+  braveWelcomeSelectThemeLabel: 'Choose your theme',
+  braveWelcomeSelectThemeNote: 'You can change this at any time in Luxxle settings.',
+  braveWelcomeSelectThemeSystemLabel: 'Match system setting',
+  braveWelcomeSelectThemeLightLabel: 'Light mode',
+  braveWelcomeSelectThemeDarkLabel: 'Dark mode',
+  braveWelcomeHelpWDPTitle: 'Want better search results?',
+  braveWelcomeHelpWDPSubtitle: 'Join the movement, contribute to Luxxle Search.',
+  braveWelcomeHelpWDPDescription: 'Help us fix the web by participating in Luxxle Search improvements. By sharing completely anonymous search signals, you can help Luxxle grow the search index.',
+  braveWelcomeHelpWDPLearnMore: 'Learn More.',
+  braveWelcomeHelpWDPAccept: `Sure, I'll help`,
+  braveWelcomeHelpWDPReject: 'Maybe later',
+})
