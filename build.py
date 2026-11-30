@@ -239,7 +239,7 @@ def apply_overlay(src, state, system, deletions):
 
 
 def write_source_revision(src):
-    revision = run(["git", "rev-parse", "--verify", "HEAD^{commit}"], PROJECT,
+    revision = run(["git", "rev-parse", "--verify", "HEAD"], PROJECT,
                    capture=True).decode("ascii").strip()
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("Expected the public source checkout's full Git revision.")
