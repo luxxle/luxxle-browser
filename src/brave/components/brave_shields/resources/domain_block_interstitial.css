@@ -1,0 +1,45 @@
+.domainblock #main-content a {
+  color: #0000ad;
+  text-decoration: none;
+}
+
+.domainblock .icon {
+  background-image: -webkit-image-set(
+    url(../../../../components/security_interstitials/core/browser/resources/images/1x/info.png)
+      1x,
+    url(../../../../components/security_interstitials/core/browser/resources/images/2x/info.png)
+      2x
+  );
+}
+
+.domainblock #domain {
+  background-color: transparent;
+  color: inherit;
+}
+
+.domainblock #dont-warn-again {
+  padding-top: 1em;
+}
+
+.domainblock input#dont-warn-again-checkbox {
+  opacity: 1;
+}
+
+.domainblock label {
+  font-size: 110%;
+}
+.domainblock button#primary-button {
+  background-color: #0000ad;
+  border-color: #0000ad;
+  color: white;
+}
+
+.domainblock button {
+  border-radius: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .domainblock #main-content a {
+    color: #a9c7ff;
+  }
+}

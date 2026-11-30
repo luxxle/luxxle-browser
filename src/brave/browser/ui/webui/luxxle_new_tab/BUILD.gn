@@ -1,0 +1,45 @@
+# Copyright (c) 2026 The Luxxle Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+assert(!is_android)
+
+source_set("luxxle_new_tab") {
+  sources = [
+    "luxxle_new_tab_ui.cc",
+    "luxxle_new_tab_ui.h",
+  ]
+
+  deps = [
+    "//base",
+    "//chrome/browser:browser_process",
+    "//chrome/browser/history",
+    "//chrome/browser/profiles:profile_manager",
+    "//chrome/browser/profiles:profile_util",
+    "//chrome/browser/new_tab_page/prefs",
+    "//chrome/browser/ntp_tiles",
+    "//chrome/browser/ui/webui:favicon_source",
+    "//components/favicon_base",
+    "//components/history/core/browser",
+    "//components/ntp_tiles",
+    "//components/prefs",
+    "//brave/browser/resources/luxxle_new_tab:generated_resources",
+    "//brave/components/vector_icons",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/webui:webui_util",
+    "//chrome/browser/ui/webui/searchbox",
+    "//chrome/common:constants",
+    "//components/contextual_search:public",
+    "//components/embedder_support",
+    "//components/omnibox/browser:mojo_bindings",
+    "//content/public/browser",
+    "//mojo/public/cpp/bindings",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/network/public/mojom",
+    "//ui/base",
+    "//ui/gfx",
+    "//ui/webui",
+  ]
+}

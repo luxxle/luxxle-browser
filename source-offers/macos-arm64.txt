@@ -1,0 +1,41 @@
+Luxxle 158.1.100.64 for macOS (arm64) - Open-source notice and source offer
+Provided by Luxxle LLC
+
+This browser includes software licensed under the Mozilla Public License 2.0,
+the GNU Lesser General Public License 2.1 or later, and other licenses.
+Third-party license texts and copyright notices are available in the browser
+at chrome://credits and in the license archive accompanying its download.
+
+Chromium's bundled Roboto fonts are licensed under the Apache License,
+Version 2.0. The new-tab Roboto fonts are licensed under the SIL Open Font
+License, Version 1.1. See Roboto-Apache-2.0.txt and Roboto-New-Tab-OFL.txt
+in the accompanying notices archive for the copyright notices and full terms.
+
+To obtain the corresponding source and build materials for this version,
+email info@luxxle.com with the subject "Luxxle source request - 158.1.100.64".
+Request information: https://luxxle.com/browser-source.php?version=158.1.100.64
+
+Luxxle LLC offers recipients of this release its corresponding source and
+other materials required by the applicable open-source licenses, including
+our modifications to covered files. For LGPL-covered components, the offer
+includes the materials required by LGPL 2.1 section 6(a) to modify and relink
+the covered library with the application. Electronic delivery is free of
+charge and will be provided promptly. No new account, active browser
+invitation, NDA, or payment is required for license-required source access.
+
+This written offer remains valid for at least three years after Luxxle LLC's
+last distribution of this version. MPL-covered source remains available as
+required by the MPL. Expired delivery links can be replaced by emailing the
+same address; link expiration does not end the source offer.
+
+The materials retain their applicable licenses and notices, including the
+rights those licenses grant to modify and redistribute covered source.
+Nothing in Luxxle's terms restricts modification for your own use or reverse
+engineering for debugging modifications to LGPL-covered components.
+
+This offer does not include private signing keys, credentials, or unrelated
+hosted-service code. It does not grant access to Luxxle hosted services or
+rights to use Luxxle trademarks.
+
+Mozilla Public License 2.0: https://www.mozilla.org/en-US/MPL/2.0/
+GNU LGPL 2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html

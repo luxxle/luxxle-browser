@@ -1,7 +1,0 @@
-{
-  "extends": ["local>luxxle/renovate-config"],
-  "labels": ["dependencies", "renovate"],
-  "draftPR": true,
-  "prConcurrentLimit": 4,
-  "reviewersFromCodeOwners": true
-}

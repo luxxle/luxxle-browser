@@ -1,0 +1,18 @@
+# Copyright (c) 2026 The Luxxle Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/resources/brave_grit.gni")
+
+brave_grit("generated_resources") {
+  source = "luxxle_new_tab.grd"
+  outputs = [
+    "grit/luxxle_new_tab_generated.h",
+    "grit/luxxle_new_tab_generated_map.cc",
+    "grit/luxxle_new_tab_generated_map.h",
+    "luxxle_new_tab_generated.pak",
+  ]
+
+  output_dir = "$root_gen_dir/brave/browser/resources/luxxle_new_tab"
+}

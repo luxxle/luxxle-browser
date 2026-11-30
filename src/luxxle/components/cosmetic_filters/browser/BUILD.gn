@@ -1,0 +1,20 @@
+# Copyright 2026 Luxxle Inc. All rights reserved.
+# Adapted from Brave's cosmetic filters component
+
+import("//build/config/features.gni")
+
+static_library("browser") {
+  sources = [
+    "cosmetic_filters_resources.cc",
+    "cosmetic_filters_resources.h",
+  ]
+
+  deps = [
+    "//base",
+    "//luxxle/components/cosmetic_filters/common:mojom",
+    "//components/content_settings/core/browser",
+    # TODO: Add shield dependencies when created
+    # "//luxxle/components/shields/content/browser",
+    # "//luxxle/components/shields/core/common",
+  ]
+}

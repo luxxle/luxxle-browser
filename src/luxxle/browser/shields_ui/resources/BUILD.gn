@@ -1,0 +1,11 @@
+# Copyright 2026 Luxxle Inc. All rights reserved.
+
+import("//tools/grit/grit_rule.gni")
+
+grit("resources") {
+  source = "luxxle_shields_panel_resources.grd"
+  outputs = [
+    "grit/luxxle_shields_panel_resources.h",
+    "luxxle_shields_panel_resources.pak",
+  ]
+}

@@ -1,1 +1,3 @@
-* text=auto eol=lf
+/src/** -text
+/source-offers/** -text
+*.md text eol=lf

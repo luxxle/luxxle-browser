@@ -1,0 +1,14 @@
+source_set("upload_gate") {
+  sources = [ "upload_gate.h" ]
+  public_deps = [
+    "//base",
+    "//third_party/crashpad/crashpad/client",
+    "//third_party/crashpad/crashpad/util",
+  ]
+}
+
+executable("upload_gate_test") {
+  testonly = true
+  sources = [ "upload_gate_test.cc" ]
+  deps = [ ":upload_gate" ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "158.1.100.64",
+  "previousProductVersion": "158.1.100.63",
+  "upstream": {
+    "brave": "1.100.59",
+    "chromium": "158.0.8127.92"
+  }
+}

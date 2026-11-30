@@ -1,0 +1,6 @@
+# Copyright 2026 Luxxle Inc. All rights reserved.
+# Simplified - only contains adblock subdirectory
+
+group("browser") {
+  public_deps = [ "//luxxle/components/shields/core/browser/adblock" ]
+}

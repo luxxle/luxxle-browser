@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<grit latest_public_release="0" current_release="1">
+  <outputs>
+    <output filename="grit/luxxle_new_tab_generated.h" type="rc_header">
+      <emit emit_type="prepend"></emit>
+    </output>
+    <output filename="grit/luxxle_new_tab_generated_map.cc" type="resource_file_map_source" />
+    <output filename="grit/luxxle_new_tab_generated_map.h" type="resource_map_header" />
+    <output filename="luxxle_new_tab_generated.pak" type="data_package" />
+  </outputs>
+  <release seq="1">
+    <includes>
+      <include name="IDR_LUXXLE_NEW_TAB_HTML" file="newtab.html" resource_path="newtab.html" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_LUXMECHANICS_JS" file="js/luxmechanics.js" resource_path="js/luxmechanics.js" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_LOGO_DARK_SVG" file="assets/images/LuxxleLogoSvgOptimized252525.svg" resource_path="assets/images/LuxxleLogoSvgOptimized252525.svg" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_LOGO_LIGHT_SVG" file="assets/images/LuxxleLogoSvgOptimizedffffff.svg" resource_path="assets/images/LuxxleLogoSvgOptimizedffffff.svg" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_TITLE_DARK_SVG" file="assets/images/LuxxleTitleSvgOptimized252525.svg" resource_path="assets/images/LuxxleTitleSvgOptimized252525.svg" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_TITLE_LIGHT_SVG" file="assets/images/LuxxleTitleSvgOptimizedffffff.svg" resource_path="assets/images/LuxxleTitleSvgOptimizedffffff.svg" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_FAVICON_32" file="assets/images/favicon-32.png" resource_path="assets/images/favicon-32.png" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_FAVICON_16" file="assets/images/favicon-16.png" resource_path="assets/images/favicon-16.png" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_BACKGROUND" file="assets/images/hallwayabstractarchitecturelarge.jpg" resource_path="assets/images/hallwayabstractarchitecturelarge.jpg" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_HOME_BASE_CSS" file="assets/css/home-base.css" resource_path="assets/css/home-base.css" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_HOME_NAV_CSS" file="assets/css/search-navigation.css" resource_path="assets/css/search-navigation.css" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_HOME_NAV_JS" file="js/search-navigation.js" resource_path="js/search-navigation.js" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_HOME_DAILY_JS" file="js/daily-homepage.js" resource_path="js/daily-homepage.js" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_HOME_USER_PNG" file="assets/images/defaultuser.png" resource_path="assets/images/defaultuser.png" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_HOME_AUDIO" file="assets/sounds/luxxle.mp3" resource_path="assets/sounds/luxxle.mp3" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_CYRILLIC_EXT" file="assets/fonts/roboto-cyrillic-ext.woff2" resource_path="assets/fonts/roboto-cyrillic-ext.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_CYRILLIC" file="assets/fonts/roboto-cyrillic.woff2" resource_path="assets/fonts/roboto-cyrillic.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_GREEK_EXT" file="assets/fonts/roboto-greek-ext.woff2" resource_path="assets/fonts/roboto-greek-ext.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_GREEK" file="assets/fonts/roboto-greek.woff2" resource_path="assets/fonts/roboto-greek.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_MATH" file="assets/fonts/roboto-math.woff2" resource_path="assets/fonts/roboto-math.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_SYMBOLS" file="assets/fonts/roboto-symbols.woff2" resource_path="assets/fonts/roboto-symbols.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_VIETNAMESE" file="assets/fonts/roboto-vietnamese.woff2" resource_path="assets/fonts/roboto-vietnamese.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_LATIN_EXT" file="assets/fonts/roboto-latin-ext.woff2" resource_path="assets/fonts/roboto-latin-ext.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_LATIN" file="assets/fonts/roboto-latin.woff2" resource_path="assets/fonts/roboto-latin.woff2" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_LICENSE" file="assets/fonts/OFL.txt" resource_path="assets/fonts/OFL.txt" type="BINDATA" />
+      <include name="IDR_LUXXLE_NEW_TAB_ROBOTO_CSS" file="assets/fonts/roboto.css" resource_path="assets/fonts/roboto.css" type="BINDATA" />
+    </includes>
+  </release>
+</grit>
