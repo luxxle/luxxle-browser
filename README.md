@@ -2,6 +2,8 @@
 
 Luxxle is a desktop browser built on Brave Origin and Chromium. It uses Luxxle Search, a custom new-tab page, and Brave Shields. This repository publishes browser source and build guides for the Windows x64 and macOS Apple silicon editions.
 
+To install Luxxle, choose your platform on the browser download page. To see what changed between desktop versions, read the changelog. [Download Luxxle](https://luxxle.com/browser) · [Desktop changelog](CHANGELOG_DESKTOP.md) · [Developer guide and troubleshooting](docs/README.md) · [Contributing](CONTRIBUTING.md)
+
 ## Build from source
 
 Start with the four-part version shown in **Settings → About Luxxle**. Choose the matching release and platform. The guide starts with the complete source package available through that platform’s source offer. [Browse releases](https://github.com/luxxle/luxxle-browser/releases)
