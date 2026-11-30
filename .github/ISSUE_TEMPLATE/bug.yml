@@ -1,0 +1,34 @@
+name: Browser bug
+description: Report an unexpected browser behavior or a problem building Luxxle.
+body:
+  - type: markdown
+    attributes:
+      value: "For a suspected security vulnerability, use [private vulnerability reporting](https://github.com/luxxle/luxxle-browser/security/advisories/new). This issue will be public."
+  - type: input
+    id: version
+    attributes:
+      label: Browser version or source revision
+      description: Copy the full version from Settings → About Luxxle, or the Git commit for a local build.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and architecture
+      placeholder: Windows 11 x64 or macOS on Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For a build problem, include the command and the first relevant error.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Remove personal information from any screenshots or logs.
+    validations:
+      required: true
