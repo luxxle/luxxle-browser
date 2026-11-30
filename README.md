@@ -15,7 +15,9 @@ For either platform, email **info@luxxle.com** with the subject **Luxxle source 
 
 ## Source for 158.1.100.64
 
-The `src/` directory contains selected files from the Windows release in their original checkout locations. You can inspect how the new-tab page connects to the browser, how Luxxle Search is registered, and how browser protections are implemented. [New-tab controller](src/brave/browser/ui/webui/luxxle_new_tab/) · [Search engines](src/brave/components/search_engines/) · [Shields](src/luxxle/components/shields/)
+The release tag preserves selected Windows source files in their original checkout locations. You can inspect how the new-tab page connects to the browser, how Luxxle Search is registered, and how browser protections are implemented. [New-tab controller](src/brave/browser/ui/webui/luxxle_new_tab/) · [Search engines](src/brave/components/search_engines/) · [Shields](src/luxxle/components/shields/)
+
+Since that release, the desktop About page has been updated in source to open these build instructions and the GitHub release matching the browser’s full version. [About page implementation](src/brave/browser/ui/webui/settings/brave_settings_localized_strings_provider.cc)
 
 GitHub’s ZIP and tarball contain this selection and the guides. Building the browser also requires the platform package above and the pinned upstream dependencies. The Mac package includes its native overlay. [Browse the release source](https://github.com/luxxle/luxxle-browser/tree/v158.1.100.64/src) · [Release notes and notices](https://github.com/luxxle/luxxle-browser/releases/tag/v158.1.100.64)
 
