@@ -1,4 +1,5 @@
 import pathlib
+import plistlib
 import subprocess
 import sys
 import tempfile
@@ -10,6 +11,17 @@ import build
 
 
 class PublicBuildTest(unittest.TestCase):
+    def test_mac_product_verifies_the_plist_executable_as_arm64(self):
+        with tempfile.TemporaryDirectory() as temp:
+            src = pathlib.Path(temp)
+            contents = src / "out" / build.OUTPUT_NAME / "Luxxle.app/Contents"
+            contents.mkdir(parents=True)
+            identity = {"CFBundleShortVersionString": "158.1.100.64", "CFBundleExecutable": "Luxxle"}
+            (contents / "Info.plist").write_bytes(plistlib.dumps(identity))
+            with patch.object(build, "run") as invoke, patch.object(build, "write_source_revision"):
+                build.compile_browser(src, "mac", {"productVersion": "158.1.100.64"}, False)
+            invoke.assert_any_call(["xcrun", "lipo", contents / "MacOS/Luxxle", "-verify_arch", "arm64"], src)
+
     def test_about_links_to_public_checkout_revision(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp).resolve()

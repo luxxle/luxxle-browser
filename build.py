@@ -291,8 +291,8 @@ def compile_browser(src, system, release, configure_only):
             with (product_path / "Contents/Info.plist").open("rb") as plist:
                 identity = plistlib.load(plist)
             version = identity["CFBundleShortVersionString"]
-            run(["xcrun", "lipo", "-verify_arch", "arm64",
-                 product_path / "Contents/MacOS" / identity["CFBundleExecutable"]], src)
+            run(["xcrun", "lipo", product_path / "Contents/MacOS" / identity["CFBundleExecutable"],
+                 "-verify_arch", "arm64"], src)
         else:
             version = run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
                            "(Get-Item -LiteralPath 'luxxle.exe').VersionInfo.ProductVersion"],
